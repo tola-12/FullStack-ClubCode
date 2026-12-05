@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STRIDE - Checkout</title>
+    <!-- Google Font Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-bar">
+            <!-- Logo -->
+            <div class="logo">
+                <a href="../stride_home/index.html">STRIDE</a>
+            </div>
+
+            <!-- Navigation Links -->
+            <ul class="nav-links">
+                <li><a href="../stride_running_shoes/index.html">Men</a></li>
+                <li><a href="../stride_running_shoes/index.html">Women</a></li>
+                <li><a href="../stride_running_shoes/index.html">New Arrivals</a></li>
+            </ul>
+
+            <!-- Right Icons -->
+            <div class="nav-right">
+                <div class="user-icons">
+                    <a href="#"><i class="fa-regular fa-user"></i></a>
+                    <a href="index.html" class="cart-icon">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Checkout Container -->
+    <main class="container checkout-container">
+        <!-- Step Indicator -->
+        <div class="step-indicator">
+            <span class="step active">01 SHIPPING</span>
+            <span class="chevron">&rsaquo;</span>
+            <span class="step">02 DELIVERY</span>
+            <span class="chevron">&rsaquo;</span>
+            <span class="step">03 PAYMENT</span>
+        </div>
+
+        <!-- 2-Column Checkout Layout -->
+        <div class="checkout-layout">
+            <!-- Left Column: Forms -->
+            <div class="checkout-forms">
+                <!-- 1. Shipping Address -->
+                <div class="form-card">
+                    <h2>Shipping Address</h2>
+                    <form>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>FIRST NAME</label>
+                                <input type="text" value="John">
+                            </div>
+                            <div class="form-group">
+                                <label>LAST NAME</label>
+                                <input type="text" value="Doe">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>ADDRESS</label>
+                            <input type="text" value="123 Performance Way">
+                        </div>
+
+                        <div class="form-row-three">
+                            <div class="form-group city">
+                                <label>CITY</label>
+                                <input type="text" value="New York">
+                            </div>
+                            <div class="form-group state">
+                                <label>STATE</label>
+                                <input type="text" value="NY">
+                            </div>
+                            <div class="form-group zip">
+                                <label>ZIP</label>
+                                <input type="text" value="10001">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- 2. Delivery Method -->
+                <div class="form-card">
+                    <h2>Delivery Method</h2>
+                    <div class="delivery-options">
+                        <!-- Standard Option (Active) -->
+                        <label class="delivery-option active">
+                            <div class="option-left">
+                                <input type="radio" name="delivery" checked>
+                                <div>
+                                    <h4>Standard Shipping</h4>
+                                    <p>3-5 Business Days</p>
+                                </div>
+                            </div>
+                            <span class="option-price free">FREE</span>
+                        </label>
+
+                        <!-- Express Option -->
+                        <label class="delivery-option">
+                            <div class="option-left">
+                                <input type="radio" name="delivery">
+                                <div>
+                                    <h4>Express Delivery</h4>
+                                    <p>Next Business Day</p>
+                                </div>
+                            </div>
+                            <span class="option-price">$25.00</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 3. Payment Information -->
+                <div class="form-card">
+                    <div class="card-header-row">
+                        <h2>Payment Information</h2>
+                        <div class="card-icons">
+                            <i class="fa-regular fa-credit-card"></i>
+                            <i class="fa-solid fa-wallet"></i>
+                        </div>
+                    </div>
+                    <form>
+                        <div class="form-group">
+                            <label>CARD NUMBER</label>
+                            <div class="input-with-icon">
+                                <i class="fa-solid fa-lock"></i>
+                                <input type="text" value="0000 0000 0000 0000">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>EXPIRY DATE</label>
+                                <input type="text" placeholder="MM/YY">
+                            </div>
+                            <div class="form-group">
+                                <label>CVV</label>
+                                <input type="text" value="123">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Right Column: Order Summary -->
+            <div class="order-summary-col">
+                <div class="summary-card">
+                    <h2>Order Summary</h2>
+
+                    <!-- Items List -->
+                    <div class="cart-items">
+                        <!-- Item 1 -->
+                        <div class="cart-item">
+                            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=200&q=80" alt="Velocity Pro Carbon">
+                            <div class="item-details">
+                                <span class="item-brand">STRIDE</span>
+                                <h4>Velocity Pro Carbon</h4>
+                                <span class="item-spec">Size: 10.5 | Black/Red</span>
+                            </div>
+                            <span class="item-cost">$195.00</span>
+                        </div>
+
+                        <!-- Item 2 -->
+                        <div class="cart-item">
+                            <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=200&q=80" alt="Aero-Lift Trainer">
+                            <div class="item-details">
+                                <span class="item-brand">STRIDE</span>
+                                <h4>Aero-Lift Trainer</h4>
+                                <span class="item-spec">Size: 10.5 | Neon/Grey</span>
+                            </div>
+                            <span class="item-cost">$140.00</span>
+                        </div>
+                    </div>
+
+                    <!-- Pricing Breakdown -->
+                    <div class="price-breakdown">
+                        <div class="price-row">
+                            <span>Subtotal</span>
+                            <span>$335.00</span>
+                        </div>
+                        <div class="price-row">
+                            <span>Shipping</span>
+                            <span class="free-text">FREE</span>
+                        </div>
+                        <div class="price-row">
+                            <span>Estimated Tax</span>
+                            <span>$26.80</span>
+                        </div>
+                        <div class="price-row total-row">
+                            <h3>Total</h3>
+                            <span class="total-price">$361.80</span>
+                        </div>
+                    </div>
+
+                    <!-- Place Order Button -->
+                    <button class="btn-place-order" onclick="alert('Order placed successfully! Thank you for shopping with STRIDE.');">
+                        Place Order <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                    <!-- Trust Badges -->
+                    <div class="trust-badges">
+                        <span><i class="fa-solid fa-shield-halved"></i> Secure Checkout</span>
+                        <span><i class="fa-solid fa-box-open"></i> Free Returns</span>
+                    </div>
+                </div>
+
+                <!-- Promo Code Box -->
+                <div class="promo-box">
+                    <input type="text" placeholder="Promo Code">
+                    <button type="button" onclick="alert('Promo code applied!');">Apply</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-top">
+            <!-- Brand Info -->
+            <div class="footer-brand">
+                <h2>STRIDE</h2>
+                <p>Elevating performance through engineering and elegance. Join the elite.</p>
+            </div>
+
+            <!-- Shop Links -->
+            <div class="footer-col">
+                <h4>SHOP</h4>
+                <a href="../stride_home/index.html">New Arrivals</a>
+                <a href="../stride_running_shoes/index.html">Men's Collection</a>
+                <a href="../stride_running_shoes/index.html">Women's Collection</a>
+            </div>
+
+            <!-- Support Links -->
+            <div class="footer-col">
+                <h4>SUPPORT</h4>
+                <a href="#">Shipping & Returns</a>
+                <a href="#">Contact Us</a>
+                <a href="#">FAQ</a>
+            </div>
+
+            <!-- Newsletter -->
+            <div class="footer-newsletter">
+                <h4>NEWSLETTER</h4>
+                <form class="footer-form" onsubmit="event.preventDefault(); alert('Subscribed!');">
+                    <input type="email" placeholder="Email Address" required>
+                    <button type="submit" class="btn-sub">Subscribe</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2024 STRIDE PERFORMANCE. ALL RIGHTS RESERVED.</p>
+            <div class="bottom-links">
+                <a href="#">Terms</a>
+                <a href="#">Privacy</a>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
