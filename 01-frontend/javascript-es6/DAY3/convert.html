@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>convert </title>
+</head>
+<style>
+    /* ===== 1. General Settings ===== */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        background: linear-gradient(135deg, #eef2ff, #f0fdfa);
+        min-height: 100vh;
+        padding: 40px 20px;
+        color: #1e293b;
+    }
+
+    /* ===== 2. Calculator and Converter Cards ===== */
+    .calucator-card,
+    .convert {
+        width: 100%;
+        max-width: 420px;
+        margin: 0 auto 30px;
+        padding: 28px;
+        background: #ffffff;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+        border: 1px solid #e2e8f0;
+    }
+
+    /* ===== 3. Card Headings ===== */
+    .calucator-card::before {
+        content: "Simple Calculator";
+        display: block;
+        font-size: 25px;
+        font-weight: 700;
+        color: #4f46e5;
+        margin-bottom: 24px;
+    }
+
+    .convert::before {
+        content: "MB to Bytes Converter";
+        display: block;
+        font-size: 23px;
+        font-weight: 700;
+        color: #0f766e;
+        margin-bottom: 24px;
+    }
+
+    /* ===== 4. Labels ===== */
+    label {
+        display: block;
+        font-size: 14px;
+        font-weight: 600;
+        color: #475569;
+        margin-bottom: 8px;
+    }
+
+    /* ===== 5. Input Fields ===== */
+    input {
+        display: block;
+        width: 100%;
+        padding: 13px 14px;
+        margin-bottom: 20px;
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        background: #f8fafc;
+        color: #0f172a;
+        font-size: 15px;
+        outline: none;
+        transition: 0.25s ease;
+    }
+
+    input::placeholder {
+        color: #94a3b8;
+    }
+
+    input:focus {
+        border-color: #6366f1;
+        background: #ffffff;
+        box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
+    }
+
+    /* Converter focus color */
+    .convert input:focus {
+        border-color: #0d9488;
+        box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.12);
+    }
+
+    /* ===== 6. Result Fields ===== */
+    #result {
+        background: #eef2ff;
+        color: #4338ca;
+        font-weight: 700;
+    }
+
+    #rst {
+        background: #f0fdfa;
+        color: #0f766e;
+        font-weight: 700;
+    }
+
+    /* ===== 7. Buttons ===== */
+    button {
+        padding: 12px 20px;
+        border: none;
+        border-radius: 10px;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.25s ease;
+    }
+
+    /* Calculator button */
+    .calucator-card button {
+        width: 100%;
+        background: #4f46e5;
+        color: #ffffff;
+    }
+
+    .calucator-card button:hover {
+        background: #4338ca;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 12px rgba(79, 70, 229, 0.2);
+    }
+
+    /* Converter buttons */
+    .convert button {
+        background: #0f766e;
+        color: #ffffff;
+        margin-right: 6px;
+        margin-bottom: 6px;
+    }
+
+    .convert button:hover {
+        background: #115e59;
+        transform: translateY(-2px);
+    }
+
+    .convert button:last-child {
+        background: #e2e8f0;
+        color: #334155;
+    }
+
+    .convert button:last-child:hover {
+        background: #cbd5e1;
+    }
+
+    /* ===== 8. Responsive Design ===== */
+    @media (max-width: 480px) {
+        body {
+            padding: 24px 14px;
+        }
+
+        .calucator-card,
+        .convert {
+            padding: 22px;
+            border-radius: 16px;
+        }
+
+        .calucator-card::before {
+            font-size: 22px;
+        }
+
+        .convert::before {
+            font-size: 20px;
+        }
+    }
+</style>
+
+<body>
+    <div class="convert">
+        <label for="mg">Megabyte</label>
+        <input type="text" id="mg" placeholder="Enter Megabytes" oninput="Convert()">
+
+        <label for="byte">Byte</label>
+        <input type="text" id="byte" readonly>
+
+        <label for="rst">Result</label>
+        <input type="text" id="rst" readonly>
+
+        <button onclick="Convert()">Convert</button>
+        <button onclick="Clear()">Clear</button>
+    </div>
+</body>
+<script>
+    function Convert() {
+        var mg = document.getElementById("mg").value;
+        var byte = document.getElementById("byte");
+        var rst = document.getElementById("rst");
+
+        if (mg === "" || Number(mg) < 0) {
+            byte.value = "";
+            rst.value = "";
+            return;
+        }
+
+        var result = Number(mg) * 1000000;
+
+        byte.value = result;
+        rst.value = result;
+    }
+
+    function Clear() {
+        document.getElementById("mg").value = "";
+        document.getElementById("byte").value = "";
+        document.getElementById("rst").value = "";
+    }
+</script>
+</html>

@@ -1,0 +1,57 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #f1f5f9;
+    font-family: 'Kantumruy Pro', 'Siemreap', Arial, sans-serif;
+    padding: 30px 0;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;         
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;                 
+    justify-content: flex-start;
+}
+.content { 
+    flex: 0 0 calc(25% - 15px);
+    background-color: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    display: flex;
+    flex-direction: column;    
+}
+.img {
+    width: 100%;
+    height: 180px;             
+}
+.img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #f1f5f9;
+}
+
+.text {
+    padding: 14px;
+    flex-grow: 1;              
+}
+
+.text p {
+    color: #1e293b;
+    font-size: 14px;
+    line-height: 1.6;
+    font-weight: 500;
+}

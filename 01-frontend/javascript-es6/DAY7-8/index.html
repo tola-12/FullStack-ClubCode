@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Array</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+        }
+
+        .container {
+            background-color: #222;
+            padding: 15px 30px;
+        }
+
+        ul {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 35px;
+            list-style: none;
+        }
+
+        ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        ul li a:hover {
+            color: #00d4ff;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container"></div>
+</body>
+<script>
+    var menu = ["Home", "About", "Men", "Kids", "Others",];
+    var item = "";
+    for (var i = 0; i < menu.length; i++) {
+        item =
+            item +
+            `
+        <li> 
+            <a href = ""> ${menu[i]}</a>
+        </li>
+        `;
+    }
+    document.querySelector(".container").innerHTML = `<ul>${item}</ul>`;
+</script>
+
+</html>

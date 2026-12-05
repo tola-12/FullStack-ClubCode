@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STRIDE - Performance Running Shoes</title>
+    <!-- Google Font Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-bar">
+            <!-- Brand Logo -->
+            <div class="logo">
+                <a href="../stride_home/index.html">STRIDE</a>
+            </div>
+
+            <!-- Navigation Links -->
+            <ul class="nav-links">
+                <li><a href="../stride_home/index.html">Men</a></li>
+                <li><a href="index.html" class="active">Women</a></li>
+                <li><a href="../stride_home/index.html">New Arrivals</a></li>
+            </ul>
+
+            <!-- Search and Icons -->
+            <div class="nav-right">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Search sneakers..">
+                </div>
+                <div class="user-icons">
+                    <a href="../stride_checkout/index.html" class="cart-icon">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span class="cart-badge">2</span>
+                    </a>
+                    <a href="#"><i class="fa-regular fa-user"></i></a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container catalog-container">
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="../stride_home/index.html">Home</a> &rsaquo;
+            <a href="#">Men</a> &rsaquo;
+            <span>Performance Running</span>
+        </div>
+
+        <!-- Catalog Header -->
+        <div class="catalog-header">
+            <h1>PERFORMANCE RUNNING <span>(12)</span></h1>
+            <div class="sort-box">
+                <label for="sort-select">Sort by:</label>
+                <select id="sort-select">
+                    <option>Featured</option>
+                    <option>Price: Low to High</option>
+                    <option>Price: High to Low</option>
+                    <option>Newest Arrivals</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Catalog Layout (Sidebar + Products Grid) -->
+        <div class="catalog-layout">
+            <!-- Left Sidebar Filters -->
+            <aside class="sidebar-filters">
+                <!-- 1. Surface Type -->
+                <div class="filter-group">
+                    <h3>SURFACE TYPE</h3>
+                    <label class="checkbox-label">
+                        <input type="checkbox"> Road
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox"> Trail
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox"> Track
+                    </label>
+                </div>
+
+                <!-- 2. Size (US) -->
+                <div class="filter-group">
+                    <h3>SIZE (US)</h3>
+                    <div class="size-grid">
+                        <button class="size-btn">7</button>
+                        <button class="size-btn">7.5</button>
+                        <button class="size-btn">8</button>
+                        <button class="size-btn active">8.5</button>
+                        <button class="size-btn">9</button>
+                        <button class="size-btn">9.5</button>
+                        <button class="size-btn">10</button>
+                        <button class="size-btn">10.5</button>
+                        <button class="size-btn">11</button>
+                        <button class="size-btn">12</button>
+                    </div>
+                </div>
+
+                <!-- 3. Color -->
+                <div class="filter-group">
+                    <h3>COLOR</h3>
+                    <div class="color-swatches">
+                        <span class="color-dot black active" title="Black"></span>
+                        <span class="color-dot white" title="White"></span>
+                        <span class="color-dot red" title="Red"></span>
+                        <span class="color-dot blue" title="Blue"></span>
+                        <span class="color-dot yellow" title="Yellow"></span>
+                        <span class="color-dot grey" title="Grey"></span>
+                    </div>
+                </div>
+
+                <!-- 4. Price Range -->
+                <div class="filter-group">
+                    <h3>PRICE RANGE</h3>
+                    <div class="range-wrap">
+                        <input type="range" min="50" max="300" value="180" class="slider">
+                        <div class="range-labels">
+                            <span>$50</span>
+                            <span>$300+</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Right Product Grid (9 Products) -->
+            <main class="products-area">
+                <div class="products-grid">
+                    <!-- Product 1: Velocity Elite v2 -->
+                    <div class="product-item">
+                        <div class="item-img-box">
+                            <span class="badge badge-bestseller">BESTSELLER</span>
+                            <a href="../stride_apex_velocity/index.html">
+                                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80" alt="Velocity Elite v2">
+                            </a>
+                        </div>
+                        <span class="item-sub">STRIDE PRO</span>
+                        <a href="../stride_apex_velocity/index.html" class="item-name">Velocity Elite v2</a>
+                        <span class="item-price">$180.00</span>
+                    </div>
+
+                    <!-- Product 2: Neon Pulse X -->
+                    <div class="product-item">
+                        <div class="item-img-box">
+                            <a href="../stride_apex_velocity/index.html">
+                                <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=600&q=80" alt="Neon Pulse X">
+                            </a>
+                        </div>
+                        <span class="item-sub">STRIDE LAB</span>
+                        <a href="../stride_apex_velocity/index.html" class="item-name">Neon Pulse X</a>
+                        <span class="item-price">$210.00</span>
+                    </div>
+
+                    <!-- Product 3: Shadow Trail 5 -->
+                    <div class="product-item">
+                        <div class="item-img-box">
+                            <span class="badge badge-sustainable">SUSTAINABLE</span>
+                            <a href="../stride_apex_velocity/index.html">
+                                <img src="https://images.unsplash.com/photo-1551107696-a4b085a6d9a6?auto=format&fit=crop&w=600&q=80" alt="Shadow Trail 5">
+                            </a>
+                        </div>
+                        <span class="item-sub">STRIDE EARTH</span>
+                        <a href="../stride_apex_velocity/index.html" class="item-name">Shadow Trail 5</a>
+                        <span class="item-price">$145.00</span>
+                    </div>
+
+                    <!-- Product 4: Aero Flow -->
+                    <div class="product-item">
+                        <div class="item-img-box">
+                            <a href="../stride_apex_velocity/index.html">
+                                <img src="https://images.unsplash.com/photo-1515955656352-a1fa3ffcd111?auto=format&fit=crop&w=600&q=80" alt="Aero Flow">
+                            </a>
+                        </div>
+                        <span class="item-sub">STRIDE SPEED</span>
+                        <a href="../stride_apex_velocity/index.html" class="item-name">Aero Flow</a>
+                        <span class="item-price">$160.00</span>
+                    </div>
+
+                    <!-- Product 5: Silver Line Lux -->
+                    <div class="product-item">
+                        <div class="item-img-box">
+                            <a href="../stride_apex_velocity/index.html">
+                                <img src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=600&q=80" alt="Silver Line Lux">
+                            </a>
+                        </div>
+                        <span class="item-sub">STRIDE STUDIO</span>
+                        <a href="../stride_apex_velocity/index.html" class="item-name">Silver Line Lux</a>
+                        <span class="item-price">$240.00</span>
+                    </div>
+
+                    <!-- Product 6: Cloud Glide 4 -->
+                    <div class="product-item">
+                        <div class="item-img-box">
+                            <a href="../stride_apex_velocity/index.html">
+                                <img src="https://images.unsplash.com/photo-1584735935682-2f2b69dff9d2?auto=format&fit=crop&w=600&q=80" alt="Cloud Glide 4">
+                            </a>
+                        </div>
+                        <span class="item-sub">STRIDE ROAD</span>
+                        <a href="../stride_apex_velocity/index.html" class="item-name">Cloud Glide 4</a>
+                        <span class="item-price">$155.00</span>
+                    </div>
+
+                    <!-- Product 7: Linear Tech 1 -->
+                    <div class="product-item">
+                        <div class="item-img-box">
+                            <a href="../stride_apex_velocity/index.html">
+                                <img src="https://images.unsplash.com/photo-1582588678413-dbf45f4823e9?auto=format&fit=crop&w=600&q=80" alt="Linear Tech 1">
+                            </a>
+                        </div>
+                        <span class="item-sub">STRIDE FORM</span>
+                        <a href="../stride_apex_velocity/index.html" class="item-name">Linear Tech 1</a>
+                        <span class="item-price">$170.00</span>
+                    </div>
+
+                    <!-- Product 8: Lumina Runner -->
+                    <div class="product-item">
+                        <div class="item-img-box">
+                            <a href="../stride_apex_velocity/index.html">
+                                <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=600&q=80" alt="Lumina Runner">
+                            </a>
+                        </div>
+                        <span class="item-sub">STRIDE NIGHT</span>
+                        <a href="../stride_apex_velocity/index.html" class="item-name">Lumina Runner</a>
+                        <span class="item-price">$195.00</span>
+                    </div>
+
+                    <!-- Product 9: Circuit Master -->
+                    <div class="product-item">
+                        <div class="item-img-box">
+                            <a href="../stride_apex_velocity/index.html">
+                                <img src="https://images.unsplash.com/photo-1579338559194-a162d19bf842?auto=format&fit=crop&w=600&q=80" alt="Circuit Master">
+                            </a>
+                        </div>
+                        <span class="item-sub">STRIDE PRO</span>
+                        <a href="../stride_apex_velocity/index.html" class="item-name">Circuit Master</a>
+                        <span class="item-price">$175.00</span>
+                    </div>
+                </div>
+
+                <!-- Load More Button -->
+                <div class="load-more-wrap">
+                    <button class="btn-load-more" onclick="alert('All 12 performance models are displayed!');">LOAD MORE</button>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-top">
+            <!-- Brand Info -->
+            <div class="footer-brand">
+                <h2>STRIDE</h2>
+                <p>Redefining performance through engineering and elegance.</p>
+            </div>
+
+            <!-- Explore Links -->
+            <div class="footer-col">
+                <h4>EXPLORE</h4>
+                <a href="../stride_home/index.html">New Arrivals</a>
+                <a href="index.html">Men's Running</a>
+                <a href="index.html">Women's Training</a>
+                <a href="#">Outlet</a>
+            </div>
+
+            <!-- Support Links -->
+            <div class="footer-col">
+                <h4>SUPPORT</h4>
+                <a href="#">Order Status</a>
+                <a href="#">Returns & Shipping</a>
+                <a href="#">Size Guide</a>
+                <a href="#">Contact Us</a>
+            </div>
+
+            <!-- Newsletter -->
+            <div class="footer-newsletter">
+                <h4>NEWSLETTER</h4>
+                <p>Join for exclusive early access and technical insights.</p>
+                <form class="footer-form" onsubmit="event.preventDefault(); alert('Subscribed!');">
+                    <input type="email" placeholder="Your email" required>
+                    <button type="submit"><i class="fa-solid fa-arrow-right"></i></button>
+                </form>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2024 STRIDE PERFORMANCE. ALL RIGHTS RESERVED.</p>
+            <div class="bottom-links">
+                <a href="#">Terms</a>
+                <a href="#">Privacy</a>
+                <a href="#">Accessibility</a>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

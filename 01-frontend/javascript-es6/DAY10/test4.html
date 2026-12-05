@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .container{
+        width: 80%;
+        margin: auto;
+        overflow: hidden;
+        background-color: red;
+    }
+    .container ul{
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+    .container ul li{
+        float: left;
+    }
+    .container ul li a{
+        display: block;
+        padding: 20px;
+        text-decoration: none;
+        font-size: 20px;
+        text-transform: uppercase;
+        font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+        color: white;
+    }
+    .submenu{
+        width: 130px;
+        overflow: hidden;
+        background-color: green;
+        position: absolute;
+        transform: translateY(20px);
+        opacity: 0;
+        transition: 0.5s;
+    }
+
+    .container ul li:hover .submenu{
+        opacity: 1;
+        transform: translateY(0px);
+    }
+</style>
+<body>
+    <div class="container">
+        <!-- <ul>
+            <li>
+                <a href="">HOme</a>
+                <div class="submenu">
+                    <ul>
+                        <li>
+                            <a href="">Home1</a>
+                        </li>
+                        <li>
+                            <a href="">Home1</a>
+                        </li>
+                        <li>
+                            <a href="">Home1</a>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+             <li>
+                <a href="">HOme</a>
+                <div class="submenu">
+                    <ul>
+                        <li>
+                            <a href="">Home1</a>
+                        </li>
+                        <li>
+                            <a href="">Home1</a>
+                        </li>
+                        <li>
+                            <a href="">Home1</a>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+             <li>
+                <a href="">HOme</a>
+                <div class="submenu">
+                    <ul>
+                        <li>
+                            <a href="">Home1</a>
+                        </li>
+                        <li>
+                            <a href="">Home1</a>
+                        </li>
+                        <li>
+                            <a href="">Home1</a>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+             <li>
+                <a href="">HOme</a>
+                <div class="submenu">
+                    <ul>
+                        <li>
+                            <a href="">Home1</a>
+                        </li>
+                        <li>
+                            <a href="">Home1</a>
+                        </li>
+                        <li>
+                            <a href="">Home1</a>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+             <li>
+                <a href="">HOme</a>
+                <div class="submenu">
+                    <ul>
+                        <li>
+                            <a href="">Home1</a>
+                        </li>
+                        <li>
+                            <a href="">Home1</a>
+                        </li>
+                        <li>
+                            <a href="">Home1</a>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+        </ul> -->
+    </div>
+</body>
+<script>
+    
+
+    var menu =[
+        {
+            name:"Men",
+            link:"https://zandoshops.com/kh/en-gb/men",
+            submenu: ["short","T-shirt","Belt","Shoes"]
+        },
+        {
+            name:"Women",
+            link:"https://zandoshops.com/kh/en-gb/women",
+            submenu: ["ABC","DEF","GHI"]
+        },
+        {
+            name:"Boy",
+            link:"https://zandoshops.com/kh/en-gb/all-kids",
+            submenu: ["123","456","7890"]
+        },
+        {
+            name:"Life Style",
+            link:"https://zandoshops.com/kh/en-gb/all-lifestyle",
+            submenu: ["HTML","CSS","JS","PHP","JAVA"]
+        }];
+
+    var item ="";
+    for(var i = 0 ; i< menu.length ; i++){
+        //get submenu to display 
+        var subitem = " ";
+        var subitemMenu= menu[i].submenu.length; // number of submenu 
+        for(var j=0;j<subitemMenu;j++){
+            subitem = subitem + `
+                <li>
+                    <a href="">${menu[i].submenu[j]}</a>
+                </li>
+            `;
+        }
+        item = item + `
+            <li>
+                <a href="${menu[i].link}">${menu[i].name}</a>
+                <div class="submenu">
+                    <ul>
+                        ${subitem}
+                    </ul>
+                </div>
+            </li>
+        `;
+    }
+
+    //select container
+    document.querySelector(".container").innerHTML=`<ul>${item}</ul>`
+   
+</script>
+</html>

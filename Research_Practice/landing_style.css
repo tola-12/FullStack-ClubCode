@@ -1,0 +1,22 @@
+.box{
+    background-color: rgb(55, 80, 144);
+    margin: 10px;
+    border: 4px solid rgb(210, 70, 165);
+    border-radius: 15px;
+    padding: 10px  ;
+    text-align: center;
+    float: left;
+    
+}
+.menu{
+    width: 360px;
+    height: 80px;
+    background-color: rgb(104, 173, 62);
+    margin: 10px;
+    border: 4px solid coral;
+    border-radius: 15px;
+    padding: 10px  ;
+    text-align: center;
+    float: left;
+
+}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="colorInput" placeholder="Enter a color...">
+    <button onclick="AddNew()">Add</button>
+
+    <ul id="colorList">
+        
+    </ul>
+
+
+    <script>
+        const color = ["Blue","Green"];
+        function showColors (){
+            let listHTML="";
+            for (let i = 0 ;i<color.length; i++){
+                listHTML += `
+                    <li style="color:${color[i]}; font-weight: bold;">${color[i]}</li>
+                `
+            }
+            document.getElementById("colorList").innerHTML=listHTML;
+        }
+        showColors();
+
+        function AddNew (){
+            const inputElement = document.querySelector('#colorInput');
+            const colorValue = inputElement.value.trim();
+
+            if(colorValue===""){
+                alert("Please Input Value");
+                return;
+            }
+            color.push(colorValue);
+            console.log(color);
+            inputElement.value="";
+            inputElement.focus();
+
+            showColors();
+        }
+    </script>
+</body>
+</html>

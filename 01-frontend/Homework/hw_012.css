@@ -1,0 +1,91 @@
+.container{
+    width: 90%;
+    overflow: hidden;
+    background-color: aqua;
+    box-sizing: border-box;
+    margin: 0 auto;
+    border-radius: 10px;
+}
+.menu{
+    width: 95%;
+    height: 80px;
+    background-color: blueviolet;
+    margin: 5px;
+    padding: 5px;
+    border-radius: 8px;
+    border: 4px solid yellow;
+    float: left;
+}
+.section{
+    width: 95%;
+    background-color: blue;
+    margin: 5px;
+    padding: 5px;
+    border-radius: 8px;
+    border: 4px solid yellow;
+    float: left;
+}
+.box-left{
+    width: 55%;
+    height: 320px;
+    background-color: bisque;
+    margin: 5px;
+    padding: 5px;
+    border-radius: 8px;
+    border: 4px solid yellow;
+    float: left;
+}
+.box{
+    width: 90%;
+    background-color: rgb(8, 82, 95);
+    margin: 5px;
+    padding: 5px;
+    border-radius: 8px;
+    border: 4px solid yellow;
+    float: left;
+    box-sizing: border-box;
+}
+.small-box{
+    width: 25%;
+    height: 50px;
+    background-color: rgb(255, 0, 221);
+    margin: 5px;
+    padding: 5px;
+    border-radius: 8px;
+    border: 4px solid yellow;
+    float: left;
+}
+.big-box{
+    width: 50%;
+    height: 50px;
+    background-color: rgb(128, 255, 0);
+    margin: 5px;
+    padding: 5px;
+    border-radius: 8px;
+    border: 4px solid yellow;
+    float: left;
+}
+.box-right{
+    width: 38%;
+    height: 340px;
+    background-color: bisque;
+    margin: 5px;
+    padding: 3px;
+    border-radius: 8px;
+    border: 4px solid yellow;
+    float: left;
+    box-sizing: border-box;
+}
+.small-box-right{
+    width: 90%;
+    height: 90px;
+    background-color: rgb(255, 0, 0);
+    margin: 10px;
+    padding: 3px;
+    border-radius: 8px;
+    border: 4px solid yellow;
+    float: left;
+    box-sizing: border-box;
+}
+
+

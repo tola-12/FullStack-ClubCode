@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semantic Layout Standard</title>
+</head>
+<body>
+
+    <!-- 1. Global Header -->
+    <header>
+        <h1>FullStack Academy</h1>
+        <nav aria-label="Main Navigation">
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#courses">Courses</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 2. Main Content (Unique to this page) -->
+    <main>
+        <!-- Hero Section -->
+        <section id="home">
+            <h2>Welcome to Modern Web Engineering</h2>
+            <p>Learn clean code architecture and industry-ready skills.</p>
+        </section>
+
+        <!-- Courses Section -->
+        <section id="courses">
+            <h2>Available Courses</h2>
+            
+            <!-- Article 1: Standalone Course Card -->
+            <article>
+                <header>
+                    <h3>HTML5 & Modern CSS</h3>
+                </header>
+                <p>Master responsive layouts using Flexbox, CSS Grid, and Semantic tags.</p>
+                <footer>
+                    <small>Duration: 4 Weeks</small>
+                </footer>
+            </article>
+
+            <!-- Article 2: Standalone Course Card -->
+            <article>
+                <header>
+                    <h3>Node.js & MySQL Backend</h3>
+                </header>
+                <p>Build scalable RESTful APIs with database indexing and security.</p>
+                <footer>
+                    <small>Duration: 6 Weeks</small>
+                </footer>
+            </article>
+        </section>
+
+        <!-- Sidebar / Supplementary Content -->
+        <aside>
+            <h3>Announcement</h3>
+            <p>Live session starts every weekday at 9:40 PM.</p>
+        </aside>
+    </main>
+
+    <!-- 3. Global Footer -->
+    <footer>
+        <p>&copy; 2026 FullStack Academy. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dynamic Zando Menu</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+        }
+
+        .container {
+            background-color: #222;
+            padding: 15px 30px;
+        }
+
+        ul {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 35px;
+            list-style: none;
+        }
+
+        ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        ul li a:hover {
+            color: #00d4ff;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container"></div>
+
+    <script>
+        const menu = [
+            {
+                list: "Women",
+                link: "https://zandoshops.com/kh/en-gb/women"
+            },
+            {
+                list: "Men",
+                link: "https://zandoshops.com/kh/en-gb/men"
+            },
+            {
+                list: "Beauty",
+                link: "https://zandoshops.com/kh/en-gb/beauty"
+            },
+            {
+                list: "Kids",
+                link: "https://zandoshops.com/kh/en-gb/all-kids"
+            },
+            {
+                list: "Life Style",
+                link: "https://zandoshops.com/kh/en-gb/all-lifestyle"
+            }
+        ];
+
+        let item = "";
+        for (let i = 0; i < menu.length; i++) {
+            item += `
+                <li> 
+                    <a href="${menu[i].link}" target="_blank">${menu[i].list}</a>
+                </li>
+            `;
+        }
+
+        document.querySelector(".container").innerHTML = `<ul>${item}</ul>`;
+    </script>
+</body>
+
+</html>

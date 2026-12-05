@@ -1,0 +1,196 @@
+
+/* ===== 1. General Settings ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg, #eef2ff, #f0fdfa);
+    min-height: 100vh;
+    padding: 40px 20px;
+    color: #1e293b;
+}
+
+/* ===== 2. Cards ===== */
+.calucator-card,
+.convert {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto 30px;
+    padding: 28px;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    border: 1px solid #e2e8f0;
+}
+
+/* ===== 3. Card Headings ===== */
+.calucator-card::before {
+    content: "Simple Calculator";
+    display: block;
+    font-size: 25px;
+    font-weight: 700;
+    color: #4f46e5;
+    margin-bottom: 24px;
+}
+
+.convert::before {
+    content: "MB to Bytes Converter";
+    display: block;
+    font-size: 23px;
+    font-weight: 700;
+    color: #0f766e;
+    margin-bottom: 24px;
+}
+
+/* ===== 4. Labels ===== */
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 8px;
+}
+
+/* ===== 5. Input Fields ===== */
+input {
+    display: block;
+    width: 100%;
+    padding: 13px 14px;
+    margin-bottom: 20px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #f8fafc;
+    color: #0f172a;
+    font-size: 15px;
+    outline: none;
+    transition: 0.25s ease;
+}
+
+input::placeholder {
+    color: #94a3b8;
+}
+
+input:focus {
+    border-color: #6366f1;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
+}
+
+/* Converter focus color */
+.convert input:focus {
+    border-color: #0d9488;
+    box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.12);
+}
+
+/* ===== 6. Result Fields ===== */
+#result {
+    background: #eef2ff;
+    color: #4338ca;
+    font-weight: 700;
+}
+
+#byte,
+#rst {
+    background: #f0fdfa;
+    color: #0f766e;
+    font-weight: 700;
+}
+
+input[readonly] {
+    cursor: default;
+}
+
+/* ===== 7. Buttons ===== */
+button {
+    padding: 12px 16px;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* Calculator buttons */
+.calculator-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.calculator-buttons button {
+    background: #4f46e5;
+    color: #ffffff;
+}
+
+.calculator-buttons button:hover {
+    background: #4338ca;
+}
+
+.calculator-buttons .clear-btn {
+    grid-column: 1 / -1;
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.calculator-buttons .clear-btn:hover {
+    background: #cbd5e1;
+}
+
+/* Converter buttons */
+.convert-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.convert-buttons button {
+    flex: 1;
+    background: #0f766e;
+    color: #ffffff;
+}
+
+.convert-buttons button:hover {
+    background: #115e59;
+}
+
+.convert-buttons .clear-btn {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.convert-buttons .clear-btn:hover {
+    background: #cbd5e1;
+}
+
+/* ===== 8. Responsive Design ===== */
+@media (max-width: 480px) {
+    body {
+        padding: 24px 14px;
+    }
+
+    .calucator-card,
+    .convert {
+        padding: 22px;
+        border-radius: 16px;
+    }
+
+    .calucator-card::before {
+        font-size: 22px;
+    }
+
+    .convert::before {
+        font-size: 20px;
+    }
+}

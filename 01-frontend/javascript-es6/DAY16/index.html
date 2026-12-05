@@ -1,0 +1,433 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Shop - All Products</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="shop-container">
+
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="#">Home</a> / <span>Shop</span>
+        </div>
+
+        <h2 class="page-title">All products</h2>
+
+        <div class="shop-layout">
+
+            <!-- ================= SIDEBAR ================= -->
+            <aside class="sidebar">
+
+                <!-- Category Filter -->
+                <div class="filter-group">
+
+                    <h4>Category</h4>
+
+                    <label class="filter-option">
+                        <input type="checkbox" value="audio">
+                        <span>Audio & Headphones</span>
+                        <small>210</small>
+                    </label>
+
+                    <label class="filter-option">
+                        <input type="checkbox" value="accessories">
+                        <span>Computer Accessories</span>
+                        <small>213</small>
+                    </label>
+
+                    <label class="filter-option">
+                        <input type="checkbox" value="laptops">
+                        <span>Laptops & Computers</span>
+                        <small>227</small>
+                    </label>
+
+                    <label class="filter-option">
+                        <input type="checkbox" value="smartphones">
+                        <span>Smartphones</span>
+                        <small>163</small>
+                    </label>
+
+                    <label class="filter-option">
+                        <input type="checkbox" value="tablets">
+                        <span>Tablets & iPads</span>
+                        <small>114</small>
+                    </label>
+
+                    <label class="filter-option">
+                        <input type="checkbox" value="wearables">
+                        <span>Wearables & Smartwatches</span>
+                        <small>86</small>
+                    </label>
+
+                </div>
+
+
+                <!-- Brand Filter -->
+                <div class="filter-group">
+
+                    <h4>Brand</h4>
+
+                    <label class="filter-option">
+                        <input type="checkbox" value="apple">
+                        <span>Apple</span>
+                        <small>299</small>
+                    </label>
+
+                    <label class="filter-option">
+                        <input type="checkbox" value="asus">
+                        <span>ASUS</span>
+                        <small>124</small>
+                    </label>
+
+                    <label class="filter-option">
+                        <input type="checkbox" value="dell">
+                        <span>Dell</span>
+                        <small>108</small>
+                    </label>
+
+                    <label class="filter-option">
+                        <input type="checkbox" value="logitech">
+                        <span>Logitech</span>
+                        <small>100</small>
+                    </label>
+
+                    <label class="filter-option">
+                        <input type="checkbox" value="samsung">
+                        <span>Samsung</span>
+                        <small>241</small>
+                    </label>
+
+                    <label class="filter-option">
+                        <input type="checkbox" value="sony">
+                        <span>Sony</span>
+                        <small>141</small>
+                    </label>
+
+                </div>
+
+
+                <!-- Availability Filter -->
+                <div class="filter-group">
+
+                    <h4>Availability</h4>
+
+                    <label class="filter-option">
+                        <input type="checkbox" value="in-stock">
+                        <span>In stock</span>
+                        <small>1013</small>
+                    </label>
+
+                    <label class="filter-option">
+                        <input type="checkbox" value="out-of-stock">
+                        <span>Out of stock</span>
+                        <small>2</small>
+                    </label>
+
+                </div>
+
+            </aside>
+
+
+            <!-- ================= PRODUCT SECTION ================= -->
+            <main class="product-section">
+
+                <!-- Toolbar -->
+                <div class="product-toolbar">
+
+                    <p class="product-count">
+                        <strong>8</strong> products
+                    </p>
+
+                    <div class="sort-container">
+
+                        <label for="sort">Sort:</label>
+
+                        <select id="sort" name="sort">
+
+                            <option value="newest">Newest</option>
+
+                            <option value="oldest">Oldest</option>
+
+                            <option value="price-low">
+                                Price: Low to High
+                            </option>
+
+                            <option value="price-high">
+                                Price: High to Low
+                            </option>
+
+                            <option value="name">Name</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================= PRODUCT GRID ================= -->
+                <div class="product-grid">
+
+
+                    <!-- Product 1 -->
+                    <div class="product-card"
+                         data-brand="apple"
+                         data-category="accessories"
+                         data-price="50"
+                         data-stock="out-of-stock"
+                         data-date="20261201">
+
+                        <div class="product-image">
+                            <img src="images/product-1.jpg"
+                                 alt="Computer accessories">
+                        </div>
+
+                        <div class="product-info">
+
+                            <p class="product-brand">APPLE</p>
+
+                            <h3>Test Product</h3>
+
+                            <p class="product-price">$50.00</p>
+
+                            <p class="stock-status low-stock">
+                                Only 2 left
+                            </p>
+
+                        </div>
+                    </div>
+
+
+                    <!-- Product 2 -->
+                    <div class="product-card"
+                         data-brand="apple"
+                         data-category="accessories"
+                         data-price="186.25"
+                         data-stock="in-stock"
+                         data-date="20261125">
+
+                        <div class="product-image">
+                            <img src="images/product-2.jpg"
+                                 alt="Apple Magic Keyboard">
+                        </div>
+
+                        <div class="product-info">
+
+                            <p class="product-brand">APPLE</p>
+
+                            <h3>
+                                Apple Magic Keyboard Touch ID
+                                (Enterprise Edition)
+                            </h3>
+
+                            <p class="product-price">$186.25</p>
+
+                            <p class="stock-status in-stock">
+                                In stock · pickup today
+                            </p>
+
+                        </div>
+                    </div>
+
+
+                    <!-- Product 3 -->
+                    <div class="product-card"
+                         data-brand="logitech"
+                         data-category="audio"
+                         data-price="148.35"
+                         data-stock="in-stock"
+                         data-date="20261120">
+
+                        <div class="product-image">
+                            <img src="images/product-3.jpg"
+                                 alt="Blue Yeti USB Microphone">
+                        </div>
+
+                        <div class="product-info">
+
+                            <p class="product-brand">LOGITECH</p>
+
+                            <h3>
+                                Blue Yeti Pro USB Microphone
+                                (Pro Edition)
+                            </h3>
+
+                            <p class="product-price">$148.35</p>
+
+                            <p class="stock-status in-stock">
+                                In stock · pickup today
+                            </p>
+
+                        </div>
+                    </div>
+
+
+                    <!-- Product 4 -->
+                    <div class="product-card"
+                         data-brand="logitech"
+                         data-category="audio"
+                         data-price="399"
+                         data-stock="in-stock"
+                         data-date="20261115">
+
+                        <div class="product-image">
+                            <img src="images/product-4.jpg"
+                                 alt="Logitech Surround Headphones">
+                        </div>
+
+                        <div class="product-info">
+
+                            <p class="product-brand">LOGITECH</p>
+
+                            <h3>
+                                Logitech Z906 5.1 THX Surround
+                                (Standard Edition)
+                            </h3>
+
+                            <p class="product-price">$399.00</p>
+
+                            <p class="stock-status in-stock">
+                                In stock · pickup today
+                            </p>
+
+                        </div>
+                    </div>
+
+
+                    <!-- Product 5 -->
+                    <div class="product-card"
+                         data-brand="logitech"
+                         data-category="audio"
+                         data-price="79"
+                         data-stock="in-stock"
+                         data-date="20261110">
+
+                        <div class="product-image">
+                            <img src="images/product-5.jpg"
+                                 alt="Wireless Headphones">
+                        </div>
+
+                        <div class="product-info">
+
+                            <p class="product-brand">LOGITECH</p>
+
+                            <h3>Wireless Headphones</h3>
+
+                            <p class="product-price">$79.00</p>
+
+                            <p class="stock-status in-stock">
+                                In stock · pickup today
+                            </p>
+
+                        </div>
+                    </div>
+
+
+                    <!-- Product 6 -->
+                    <div class="product-card"
+                         data-brand="logitech"
+                         data-category="audio"
+                         data-price="45"
+                         data-stock="in-stock"
+                         data-date="20261105">
+
+                        <div class="product-image">
+                            <img src="images/product-6.jpg"
+                                 alt="Wired Headphones">
+                        </div>
+
+                        <div class="product-info">
+
+                            <p class="product-brand">LOGITECH</p>
+
+                            <h3>Logitech Wired Headphones</h3>
+
+                            <p class="product-price">$45.00</p>
+
+                            <p class="stock-status in-stock">
+                                In stock · pickup today
+                            </p>
+
+                        </div>
+                    </div>
+
+
+                    <!-- Product 7 -->
+                    <div class="product-card"
+                         data-brand="apple"
+                         data-category="audio"
+                         data-price="29"
+                         data-stock="in-stock"
+                         data-date="20261030">
+
+                        <div class="product-image">
+                            <img src="images/product-7.jpg"
+                                 alt="Apple Earphones">
+                        </div>
+
+                        <div class="product-info">
+
+                            <p class="product-brand">APPLE</p>
+
+                            <h3>Apple Earphones</h3>
+
+                            <p class="product-price">$29.00</p>
+
+                            <p class="stock-status in-stock">
+                                In stock · pickup today
+                            </p>
+
+                        </div>
+                    </div>
+
+
+                    <!-- Product 8 -->
+                    <div class="product-card"
+                         data-brand="sony"
+                         data-category="audio"
+                         data-price="120"
+                         data-stock="in-stock"
+                         data-date="20261025">
+
+                        <div class="product-image">
+                            <img src="images/product-8.jpg"
+                                 alt="Sony Wireless Headphones">
+                        </div>
+
+                        <div class="product-info">
+
+                            <p class="product-brand">SONY</p>
+
+                            <h3>Sony Wireless Headphones</h3>
+
+                            <p class="product-price">$120.00</p>
+
+                            <p class="stock-status in-stock">
+                                In stock · pickup today
+                            </p>
+
+                        </div>
+                    </div>
+
+
+                </div>
+                <!-- End Product Grid -->
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>

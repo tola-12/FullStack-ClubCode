@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator & MB Converter</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <div class="calucator-card">
+
+        <label for="texta">Number A</label>
+        <input type="text" id="texta" placeholder="Enter number A" step="any">
+
+        <label for="textb">Number B</label>
+        <input type="text" id="textb" placeholder="Enter number B" step="any">
+
+        <label for="result">Result</label>
+        <input type="text" id="result" placeholder="Output here" readonly>
+
+        <div class="calculator-buttons">
+            <button type="button" onclick="Add()">+</button>
+            <button type="button" onclick="dork()">−</button>
+            <button type="button" onclick="mul()">×</button>
+            <button type="button" onclick="div()">÷</button>
+            <button type="button" class="clear-btn" onclick="ClearCal()">
+                Clear
+            </button>
+        </div>
+    </div>
+
+    <!-- MB to Bytes Converter -->
+
+    <div class="convert">
+
+        <label for="mg">Megabyte (MB)</label>
+        <input type="text" id="mg" placeholder="Enter MB" min="0" step="any" oninput="Convert()">
+
+        <label for="byte">Bytes</label>
+        <input type="text" id="byte" placeholder="Bytes output" readonly>
+
+        <label for="rst">Result (Bytes)</label>
+        <input type="text" id="rst" placeholder="Result output" readonly>
+
+        <div class="convert-buttons">
+            <button type="button" onclick="Convert()">Convert</button>
+            <button type="button" class="clear-btn" onclick="Clear()">
+                Clear
+            </button>
+        </div>
+
+    </div>
+
+</body>
+
+</html>

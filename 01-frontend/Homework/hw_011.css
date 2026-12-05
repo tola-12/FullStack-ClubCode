@@ -1,0 +1,45 @@
+.container{
+    width: 650px;
+    overflow: hidden;
+    background-color: aqua;
+}
+section{
+    width: 650px;
+    margin: 0 auto;
+    float: left;
+
+}
+.box   {
+    width: 20%;
+    height: 400px;
+    background-color: blue;
+    float: left;
+    margin: 15px;
+}
+.body   {
+    width: 100%;
+    height: 100px;
+    background-color: blueviolet;
+    float: left;
+}
+.footer{
+    width: 100%;
+    height: 250px;
+    background-color: brown;
+    float: left;
+    margin-top: 10px;
+}
+.box1{
+    width: 69%;
+    height: 100px;
+    background-color:yellowgreen ;
+    float: left;
+    margin: 2%;
+}
+.box2{
+    width: 25%;
+    height: 200px;
+    background-color: rgb(241, 10, 222);
+    float: left;
+    margin-top: -100px;
+}

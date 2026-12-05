@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zando Product Grid</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+
+      body {
+        background-color: #f8fafc;
+        color: #1e293b;
+      }
+
+      .container {
+        width: 90%;
+        max-width: 1200px;
+        margin: 40px auto;
+      }
+
+      .section-title {
+        font-size: 24px;
+        font-weight: bold;
+        margin-bottom: 24px;
+      }
+
+      /* តម្រៀបកាតជា ៤ ជួរឈរ (Grid) */
+      .product-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+      }
+
+      /* រចនាបថនៃកាតទំនិញនីមួយៗ */
+      .card {
+        background-color: #ffffff;
+        border-radius: 10px;
+        overflow: hidden;
+        border: 1px solid #e2e8f0;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+      }
+
+      .card img {
+        width: 100%;
+        height: 320px;
+        object-fit: cover;
+        display: block;
+      }
+
+      .card-info {
+        padding: 14px;
+      }
+
+      .card-brand {
+        font-size: 12px;
+        font-weight: bold;
+        color: #64748b;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .card-title {
+        font-size: 15px;
+        color: #0f172a;
+        margin: 6px 0;
+      }
+
+      .card-price {
+        font-size: 16px;
+        font-weight: bold;
+        color: #111827;
+      }
+
+      /* Responsive សម្រាប់អេក្រង់ Tablet និង ទូរសព្ទដៃ */
+      @media (max-width: 992px) {
+        .product-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      @media (max-width: 640px) {
+        .product-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 14px;
+        }
+
+        .card img {
+          height: 220px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2 class="section-title">New Arrivals</h2>
+      <div class="product-grid" id="product-grid"></div>
+    </div>
+  </body>
+<script>
+        var products = [
+            {
+                id: 1,
+                brand: "ZANDO",
+                name: "Regular Fit T-Shirt",
+                price: 12.95,
+                image: "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-09/11226062003/STU_6565.jpg"
+            },
+            {
+                id: 2,
+                brand: "TEN11",
+                name: "Casual Oversized Shirt",
+                price: 15.50,
+                image: "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-09/11226062003/STU_6556.jpg"
+            },
+            {
+                id: 3,
+                brand: "GATONI",
+                name: "Classic Slim Polo",
+                price: 18.00,
+                image: "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-09/11226062003/STU_6565.jpg"
+            },
+            {
+                id: 4,
+                brand: "ROUTINE",
+                name: "Urban Cotton Jacket",
+                price: 24.95,
+                image: "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-09/11226062003/STU_6556.jpg"
+            },
+        ];
+
+        let cardsHTML = "";
+
+        for (let i = 0; i < products.length; i++) {
+            var item = products[i];
+
+            cardsHTML += `
+                <div class="card">
+                    <img src="${item.image}" alt="${item.name}">
+                    <div class="card-info">
+                        <span class="card-brand">${item.brand}</span>
+                        <h3 class="card-title">${item.name}</h3>
+                        <p class="card-price">$${item.price.toFixed(2)}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        document.getElementById("product-grid").innerHTML = cardsHTML;
+    </script>
+</body>
+</html>

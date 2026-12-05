@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f6f9;
+        padding: 40px 20px;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 900px;
+        margin: auto;
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        border-collapse: collapse;
+    }
+
+    thead {
+        background: #2563eb;
+        color: white;
+    }
+
+    th {
+        padding: 16px 20px;
+        text-align: left;
+        font-size: 14px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    td {
+        padding: 16px 20px;
+        font-size: 15px;
+        color: #374151;
+        border-bottom: 1px solid #e5e7eb;
+    }
+
+    tbody tr:nth-child(even) {
+        background: #f9fafb;
+    }
+
+    tbody tr:hover {
+        background: #eff6ff;
+        transition: 0.2s;
+    }
+
+    tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .gender {
+        background: #dcfce7;
+        color: #15803d;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    @media (max-width: 600px) {
+        body {
+            padding: 15px 10px;
+        }
+
+        th,
+        td {
+            padding: 12px 10px;
+            font-size: 13px;
+        }
+    }
+</style>
+
+<body>
+    <table class="container">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Gender</th>
+                <th>Age</th>
+                <th>Address</th>
+            </tr>
+        </thead>
+
+        <tbody id="tabledata">
+            <!-- <tr>
+                <td>Makara</td>
+                <td><span class="gender">Male</span></td>
+                <td>40</td>
+                <td>PP</td>
+            </tr>
+            <tr>
+                <td>Dara</td>
+                <td><span class="gender">Male</span></td>
+                <td>28</td>
+                <td>Siem Reap</td>
+            </tr>
+            <tr>
+                <td>Sokha</td>
+                <td><span class="gender">Female</span></td>
+                <td>25</td>
+                <td>Kandal</td>
+            </tr> -->
+        </tbody>
+    </table>
+</body>
+<script>
+
+
+
+
+    var poeple = [
+        {
+            name: "SOk Dara",
+            Gender: "Male",
+            Age: 40,
+            Address: " Phnom Penh "
+        },
+        {
+            name: "Makara ",
+            Gender: "Male",
+            Age: 20,
+            Address: " Siem Reap "
+        },
+        {
+            name: "Oudom ",
+            Gender: "Male",
+            Age: 22,
+            Address: " Kompong Cham "
+        },
+        {
+            name: "Mesa ",
+            Gender: "Female",
+            Age: 22,
+            Address: " Kompong Spue "
+        },
+        {
+            name: "Mesa ",
+            Gender: "Female",
+            Age: 22,
+            Address: " Kompong Spue "
+        },
+
+    ]
+    // console.log(MY name is ${poeple[1].name} . I am ${poeple[1].Gender} , and I have ${poeple[1].Age} year olds , and my address at ${poeple[1].Address} );
+    // console.log(poeple)
+
+    var item = '';
+    for (var i = 0; i < poeple.length; i++) {
+        item += `
+            <tr>
+                <td>${poeple[i].name}</td>
+                <td><span class="gender">${poeple[i].Gender}</span></td>
+                <td>${poeple[i].Age}</td>
+                <td>${poeple[i].Address}</td>
+            </tr>
+       `;
+    }
+
+    document.querySelector("#tabledata").innerHTML = item;
+</script>
+
+</html>

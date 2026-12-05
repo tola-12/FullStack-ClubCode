@@ -1,0 +1,18 @@
+.container{
+    width: 500px;
+    height: 500px;
+    background-color: beige;
+    display: flex;
+    /* flex-wrap: wrap; */
+    /* justify-content: center; */
+    justify-content: space-between;
+    margin: 20px;
+    padding: 20px;
+}
+
+.box{
+    background-color: blue;
+    width: 24%;
+    height: 50px;
+    
+}

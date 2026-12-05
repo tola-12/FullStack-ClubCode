@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create your Account</title>
+</head>
+<body>
+
+    <main>
+        <h1 style="text-align: center;">Welcome to APP</h1>
+        
+        <!-- បន្ថែម form tag រួមជាមួយ action និង method -->
+        <form action="/register" method="POST">
+
+            <!-- 1. Name Section -->
+            <div>
+                <label>Name</label><br>
+                <input type="text" id="first-name" name="first_name" placeholder="First Name" required>
+                <input type="text" id="last-name" name="last_name" placeholder="Last Name" required>
+            </div>
+            <br>
+
+            <!-- 2. Username -->
+            <div>
+                <label for="username">Choose your Username</label><br>
+                <input type="text" id="username" name="username" placeholder="Username" required minlength="3">
+            </div>
+            <br>
+            
+            <!-- 3. Password Fields -->
+            <div>
+                <label for="password">Create Password</label><br>
+                <input type="password" id="password" name="password" placeholder="New Password" required minlength="8">
+            </div>
+            <br>
+
+            <div>
+                <label for="confirm-password">Confirm Your Password</label><br>
+                <input type="password" id="confirm-password" name="confirm_password" placeholder="Confirm Password" required minlength="8">
+            </div>
+            <br>
+
+            <!-- 4. Birthday & Gender -->
+            <div>
+                <label for="dob">Birthday</label><br>
+                <input type="date" id="dob" name="dob" required>
+            </div>
+            <br>
+
+            <div>
+                <label for="gender">Gender</label><br>
+                <select name="gender" id="gender" required>
+                    <option value="" disabled selected>-- I am ... --</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+            <br>
+
+            <!-- 5. Contact Info (ប្រើ tel ជំនួស number) -->
+            <div>
+                <label for="phone">Mobile Phone</label><br>
+                <input type="tel" id="phone" name="phone" placeholder="e.g. 012345678" pattern="[0-9+ ]{8,15}">
+            </div>
+            <br>
+
+            <div>
+                <label for="recovery-email">Your current email address</label><br>
+                <input type="email" id="recovery-email" name="recovery_email" placeholder="info@example.com" required>
+            </div>
+            <br>
+
+            <!-- 6. Verification / Captcha -->
+            <div>
+                <p><strong>Prove you're not a robot</strong></p>
+                <input type="checkbox" id="skip-captcha" name="skip_captcha"> 
+                <label for="skip-captcha" style="color: #6b6e71;">
+                    Skip this verification (phone verification may be required)
+                </label>
+            </div>
+            <br>
+
+            <div>
+                <img src="../image/image01.jpg" alt="Verification captcha challenge" width="300" height="80">
+            </div>
+            <br>
+
+            <!-- 7. Country / Location Selection -->
+            <div>
+                <label for="location">Location</label><br>
+                <select name="location" id="location" required>
+                    <option value="KH" selected>Cambodia</option>
+                    <option value="UK">United Kingdom</option>
+                    <option value="US">United States</option>
+                    <option value="FR">France</option>
+                    <option value="CN">China</option>
+                    <option value="JP">Japan</option>
+                    <option value="KR">South Korea</option>
+                </select>
+            </div>
+            <br>
+
+            <!-- 8. Terms Checkbox -->
+            <div>
+                <input type="checkbox" id="terms" name="terms" required> 
+                <label for="terms">
+                    I agree to the Google <em style="color: blue;">Terms of Service</em> and <em style="color: blue;">Privacy Policy</em>
+                </label>
+            </div>
+            <br>
+
+            <!-- 9. Submit Button (កែសម្រួលដក h4 ចេញ) -->
+            <button type="submit" style="width: 200px; height: 45px; background-color: blue; color: white; border: none; font-size: 16px; font-weight: bold; cursor: pointer; border-radius: 4px;">
+                Next step
+            </button>
+        </form>
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Array Push Lesson</title>
+</head>
+<body>
+    <input type="text" id="colorInput" placeholder="Enter a color...">
+    <button onclick="AddNew()">Add</button>
+
+    <ul id="colorList"></ul>
+
+    <script>
+        const color = ["red", "green"];
+
+        // Function សម្រាប់បង្ហាញទិន្នន័យលើអេក្រង់
+        function showColors() {
+            let listHTML = "";
+            for (let i = 0; i < color.length; i++) {
+                listHTML += `<li style="color: ${color[i]}; font-weight: bold;">${color[i]}</li>`;
+            }
+            document.getElementById("colorList").innerHTML = listHTML;
+        }
+
+        // ហៅបង្ហាញពណ៌ដើមពេលបើកទំព័រដំបូង
+        showColors();
+
+        function AddNew() {
+            const inputElement = document.querySelector("#colorInput");
+            const colorValue = inputElement.value.trim();
+
+            // ពិនិត្យមើលថា តើមានវាយអក្សរឬអត់?
+            if (colorValue === "") {
+                alert("Please enter a color name!");
+                return;
+            }
+
+            // 1. បញ្ចូលទៅចុង Array
+            color.push(colorValue);
+            console.log(color);
+
+            // 2. សម្អាតប្រអប់ Input ឱ្យទទេរវិញ
+            inputElement.value = "";
+            inputElement.focus();
+
+            // 3. អាប់ដេតបញ្ជីលើអេក្រង់ភ្លាមៗ
+            showColors();
+        }
+    </script>
+</body>
+</html>

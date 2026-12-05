@@ -1,0 +1,507 @@
+/* Reset CSS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Kantumruy Pro', sans-serif;
+}
+
+body {
+    background-color: #faf7f2;
+    color: #333;
+}
+
+/* Header */
+.header {
+    background-color: #faf7f2;
+    border-bottom: 1px solid #eee;
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-bar {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo a {
+    text-decoration: none;
+    color: #8c2d19;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #444;
+    font-size: 16px;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #8c2d19;
+    border-bottom: 2px solid #8c2d19;
+    padding-bottom: 4px;
+}
+
+.search-area {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    background-color: #eee7de;
+    padding: 8px 15px;
+    border-radius: 20px;
+    gap: 8px;
+}
+
+.search-box i {
+    color: #888;
+    font-size: 14px;
+}
+
+.search-box input {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-size: 14px;
+    width: 140px;
+}
+
+.btn-book {
+    background-color: #8c2d19;
+    color: white;
+    text-decoration: none;
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.btn-book:hover {
+    background-color: #742212;
+}
+
+/* Hero Banner */
+.hero-banner {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.65)), url('https://i.pinimg.com/1200x/2a/b5/26/2ab5266cef153a8090b94ba8391fcad3.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 380px;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+.hero-content {
+    width: 90%;
+    max-width: 800px;
+    margin: auto;
+}
+
+.hero-content h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.hero-content p {
+    font-size: 15px;
+    color: #eee;
+}
+
+/* Container */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 50px auto 80px;
+}
+
+/* 4 Info Cards Grid */
+.info-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 25px;
+    margin-bottom: 70px;
+}
+
+.info-card {
+    background: white;
+    border: 1px solid #e0d7cd;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+}
+
+.card-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #8c2d19;
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.info-card p {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+/* Visa Card (60% width) */
+.visa-card {
+    width: 60%;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.visa-info {
+    width: 65%;
+}
+
+.checklist {
+    list-style: none;
+}
+
+.checklist li {
+    font-size: 13px;
+    color: #444;
+    margin-bottom: 8px;
+}
+
+.checklist li i {
+    color: #8c2d19;
+    margin-right: 6px;
+}
+
+.visa-img {
+    width: 32%;
+    height: 160px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.visa-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Weather Card (36% width) */
+.weather-card {
+    width: 36%;
+    background-color: #d8eae0;
+    border-color: #c4dccf;
+}
+
+.weather-card .card-title {
+    color: #223428;
+}
+
+.weather-row {
+    background: white;
+    padding: 10px 14px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.weather-row .hot {
+    color: #8c2d19;
+}
+
+.weather-row .mild {
+    color: #384f40;
+}
+
+/* Currency Card (36% width) */
+.currency-card {
+    width: 36%;
+}
+
+.rate-box {
+    background-color: #fbf7f2;
+    border: 1px dashed #ddd;
+    border-radius: 8px;
+    padding: 12px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.rate-box h2 {
+    color: #8c2d19;
+    font-size: 22px;
+}
+
+.currency-card .note {
+    font-size: 12px;
+    color: #888;
+    font-style: italic;
+}
+
+/* Transport Card (60% width) */
+.transport-card {
+    width: 60%;
+}
+
+.transport-boxes {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.trans-item {
+    width: 32%;
+    background-color: #f6f0ea;
+    border-radius: 8px;
+    padding: 15px 10px;
+    text-align: center;
+}
+
+.trans-item i {
+    font-size: 22px;
+    color: #8c2d19;
+    margin-bottom: 8px;
+}
+
+.trans-item h4 {
+    font-size: 13px;
+    margin-bottom: 4px;
+    color: #333;
+}
+
+.trans-item span {
+    font-size: 11px;
+    color: #777;
+}
+
+/* Culture Section */
+.culture-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+    margin-bottom: 80px;
+}
+
+.culture-img {
+    width: 45%;
+    height: 450px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.culture-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.culture-text {
+    width: 50%;
+}
+
+.culture-text .tag {
+    color: #c59b27;
+    font-size: 14px;
+    font-weight: bold;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.culture-text h2 {
+    color: #8c2d19;
+    font-size: 28px;
+    margin-bottom: 25px;
+}
+
+.rule-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.rule-icon {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    background-color: #f6ebe4;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #8c2d19;
+    font-size: 18px;
+}
+
+.rule-item h4 {
+    font-size: 15px;
+    margin-bottom: 3px;
+    color: #333;
+}
+
+.rule-item p {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.5;
+}
+
+/* CTA Box */
+.cta-box {
+    background-color: #344a3b;
+    color: white;
+    border-radius: 14px;
+    padding: 50px 30px;
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.cta-box h2 {
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.cta-box p {
+    font-size: 14px;
+    color: #ccc;
+    max-width: 600px;
+    margin: 0 auto 25px;
+}
+
+.cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.btn-download {
+    background-color: #c59b27;
+    color: #223428;
+    text-decoration: none;
+    padding: 10px 22px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.btn-map {
+    border: 1px solid white;
+    color: white;
+    text-decoration: none;
+    padding: 10px 22px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+/* Footer */
+.footer {
+    background-color: #223428;
+    color: #ddd;
+    padding: 50px 0 20px;
+}
+
+.footer-content {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 30px;
+    border-bottom: 1px solid #364d3d;
+}
+
+.footer-left {
+    width: 40%;
+}
+
+.footer-left h2 {
+    color: #e5c378;
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.footer-left p {
+    font-size: 13px;
+    color: #aaa;
+    line-height: 1.6;
+}
+
+.footer-links {
+    display: flex;
+    gap: 50px;
+}
+
+.footer-links h4 {
+    color: white;
+    margin-bottom: 12px;
+    font-size: 15px;
+}
+
+.footer-links a {
+    display: block;
+    color: #bbb;
+    text-decoration: none;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.footer-links a:hover {
+    color: #e5c378;
+}
+
+.footer-bottom {
+    width: 90%;
+    max-width: 1200px;
+    margin: 20px auto 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: #888;
+}
+
+.social-icons i {
+    margin-left: 15px;
+    color: #aaa;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .visa-card,
+    .weather-card,
+    .currency-card,
+    .transport-card {
+        width: 100%;
+    }
+    .culture-box {
+        flex-direction: column;
+    }
+    .culture-img,
+    .culture-text {
+        width: 100%;
+    }
+}

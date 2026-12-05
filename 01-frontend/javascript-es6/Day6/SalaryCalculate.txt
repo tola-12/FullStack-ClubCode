@@ -1,0 +1,28 @@
+
+លំហាត់
+ចូរធ្វើការគណនា  ប្រាក់ខែបុគ្គលិក
+បម្រាប់  
+-Basic Salary: 300$
+-Work Day : 26 day
+- Work Hour = 8 h 
+-Absent = 3 day
+-OT = 30h (x2)
+- ប្រាក់រង្ចាន់​(Bonus) = 20$
+- Othdeduction (ប្រាក់កាត់កងផ្សេងៗ)​=5$
+- Late = 120min
+
+A. រកប្រាក់គោលក្នុង Period Working day  (300$ / 26 ) * 23 day
+B. រកប្រាក់ថែមម៉ោង --> Create a function to find OT Amount = (300$ / 26 )  ==> 86.53$
+C. រកប្រាក់កាត់កងនៅពេលបុគ្គលិកមកយឺត  --> Create a function to find Deduction Amount ==> 2.88$
+D.រកប្រាក់សរុបTotal = 265.38 + 86.53$ +20$ - 2.88$ -5$ =?
+E.រកប្រាក់កាត់ពន្ធ
+	if total<15000000  ----> Tax : 0%
+	if total>1500000 && < 220000000 ----> Tax : 5%
+	if total>2200000 && < 35000000 ----> Tax : 10%
+	if total>35000000  ----> Tax : 15%
+	----->Create Function to Calculate TaxAmount = 17.5$
+F.រកប្រាក់ខែចុងក្រោយ 350 - 17.50 = 333.50$
+--------- Output---------
+Name 	 Salary 		OTAmount	Dedduction		Tax 			FinalSalary
+------------------------------------------------------------------------------------------------------------------
+Dara	300			86.54		10$				10			333.50$

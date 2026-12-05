@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    #box{
+        background-color: aqua;
+        width: 200px;
+        height: 80px;
+
+    }
+</style>
+<body>
+    <div id="box"></div>
+    <h1 id="tittle">Hello, This is the first day of JS class.</h1>
+    <img id="image" src="../image/694500ca0e73852ca6f134bd2cb12683.jpg" alt="">
+
+    <button onclick="change_image()">Change image</button>
+    <button onclick="showmessage()">Click</button>
+    <button onclick="showbox()">Show</button>
+</body>
+<script>
+    function showmessage(){
+        document.getElementById("tittle").innerHTML="Welcome to JS Class";
+        document.getElementById("tittle").style.color="blue";
+        document.getElementById("box").style.display="none";
+    }
+    function showbox(){
+        document.getElementById("box").style.display="block";
+    }
+    function change_image(){
+        document.getElementById("image").src="https://i.pinimg.com/736x/a7/64/45/a7644524e486b6641d08c1639ea99a01.jpg"
+    }
+</script>
+</html>

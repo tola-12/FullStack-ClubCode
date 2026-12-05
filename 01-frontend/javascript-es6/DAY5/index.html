@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="test4.css">
+</head>
+<body>
+    <div class="cart-panel">
+        <div class="btn-close">
+            X
+        </div>
+    </div>
+    <button id="btn">Show</button>
+    
+</body>
+<script>
+    var cartpanel = document.querySelector(".cart-panel");
+    document.querySelector('#btn').onclick=function(){
+        cartpanel.style.transform="translateX(0px)"
+    }
+
+    document.querySelector('.btn-close').onclick=function(){
+        cartpanel.style.transform="translateX(400px)"
+    }
+</script>
+</html>

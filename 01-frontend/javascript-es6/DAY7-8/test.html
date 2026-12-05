@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zando Dynamic Products</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 40px auto;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+
+        /* រៀបចំ Grid ៤ កាតក្នុងមួយជួរ */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .product-card {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-img {
+            position: relative;
+            width: 100%;
+            height: 360px;
+            border-radius: 10px;
+            overflow: hidden;
+            background-color: #f4f4f4;
+        }
+
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover .product-img img {
+            transform: scale(1.04);
+        }
+
+        .badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background-color: #ef4444;
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 3px 7px;
+            border-radius: 4px;
+        }
+
+        .product-info {
+            padding: 10px 0;
+        }
+
+        .brand {
+            font-size: 11px;
+            font-weight: bold;
+            color: #777;
+            text-transform: uppercase;
+        }
+
+        .title {
+            font-size: 14px;
+            color: #222;
+            margin: 4px 0;
+        }
+
+        .price b {
+            font-size: 15px;
+            color: #111;
+        }
+
+        .price del {
+            font-size: 13px;
+            color: #888;
+            margin-left: 6px;
+        }
+
+        /* Responsive សម្រាប់ទូរសព្ទដៃ */
+        @media (max-width: 768px) {
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .product-img {
+                height: 240px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>P'chum Ben's Look! (Dynamic JS)</h2>
+        <!-- ប្រអប់ទទេរសម្រាប់ឱ្យ JavaScript បោះកាតទំនិញចូល -->
+        <div class="product-grid" id="product-list"></div>
+    </div>
+
+    <script>
+        // 1. បង្កើត Array of Objects ផ្ទុកទិន្នន័យទំនិញទាំងអស់
+        const products = [
+            {
+                brand: "GATONI",
+                title: "Classic Regular Shirt",
+                price: "$40.95",
+                oldPrice: "",
+                discount: "",
+                img: "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-09/11226062003/STU_6565.jpg"
+            },
+            {
+                brand: "ZANDO",
+                title: "Urban Casual Top",
+                price: "$10.95",
+                oldPrice: "$11.20",
+                discount: "-10%",
+                img: "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-09/11226062003/STU_6556.jpg"
+            },
+            {
+                brand: "TEN11",
+                title: "Modern Oversized Tee",
+                price: "$17.95",
+                oldPrice: "$27.20",
+                discount: "-30%",
+                img: "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-09/11226062003/STU_6565.jpg"
+            },
+            {
+                brand: "ROUTINE",
+                title: "Slim Fit Trousers",
+                price: "$14.95",
+                oldPrice: "$16.20",
+                discount: "-10%",
+                img: "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-09/11226062003/STU_6556.jpg"
+            }
+        ];
+
+        // 2. ប្រើ Loop ដើម្បីផ្គុំ HTML សម្រាប់ទំនិញនីមួយៗ
+        let htmlContent = "";
+
+        for (let i = 0; i < products.length; i++) {
+            const item = products[i];
+
+            // ពិនិត្យមើល៖ តើទំនិញនេះមានការបញ្ចុះតម្លៃ (discount) ឬអត់?
+            // បើមាន ទើបបង្កើតស្លាក <span class="badge"> បើអត់ទេ ទុកទទេរ ""
+            const discountBadge = item.discount ? `<span class="badge">${item.discount}</span>` : "";
+            const oldPriceTag = item.oldPrice ? `<del>${item.oldPrice}</del>` : "";
+
+            htmlContent += `
+                <article class="product-card">
+                    <div class="product-img">
+                        <img src="${item.img}" alt="${item.title}">
+                        ${discountBadge}
+                    </div>
+                    <div class="product-info">
+                        <span class="brand">${item.brand}</span>
+                        <p class="title">${item.title}</p>
+                        <p class="price"><b>${item.price}</b> ${oldPriceTag}</p>
+                    </div>
+                </article>
+            `;
+        }
+
+        // 3. បញ្ចូលកាតទាំងអស់ទៅក្នុង DOM
+        document.getElementById("product-list").innerHTML = htmlContent;
+    </script>
+
+</body>
+</html>

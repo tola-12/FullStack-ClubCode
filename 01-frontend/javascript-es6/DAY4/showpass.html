@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Password Checker</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        padding: 20px;
+      }
+
+      /* 2. Main Container */
+      .container {
+        width: 100%;
+        max-width: 420px;
+        background: #ffffff;
+        padding: 35px;
+        border-radius: 16px;
+        box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+      }
+
+      /* 3. Heading */
+      h1 {
+        text-align: center;
+        color: #333333;
+        margin-bottom: 10px;
+        font-size: 28px;
+      }
+
+      .description {
+        text-align: center;
+        color: #888888;
+        font-size: 14px;
+        margin-bottom: 30px;
+      }
+
+      /* 4. Labels */
+      label {
+        display: block;
+        color: #444444;
+        font-size: 14px;
+        font-weight: bold;
+        margin-bottom: 8px;
+      }
+
+      /* 5. Text Inputs */
+      .input-group {
+        margin-bottom: 20px;
+      }
+
+      .input-group input {
+        width: 100%;
+        padding: 13px 15px;
+        border: 1px solid #dddddd;
+        border-radius: 8px;
+        outline: none;
+        font-size: 14px;
+        transition: 0.3s;
+      }
+
+      .input-group input:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+      }
+
+      .input-group input::placeholder {
+        color: #aaaaaa;
+      }
+
+      /* 6. Show Password Checkbox */
+      .show-password {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 25px;
+      }
+
+      .show-password input {
+        width: 16px;
+        height: 16px;
+        cursor: pointer;
+      }
+
+      .show-password label {
+        margin: 0;
+        font-weight: normal;
+        cursor: pointer;
+      }
+
+      /* 7. Submit Button */
+      button {
+        width: 100%;
+        padding: 13px;
+        border: none;
+        border-radius: 8px;
+        background: #667eea;
+        color: white;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      button:hover {
+        background: #5365c9;
+        transform: translateY(-2px);
+      }
+
+      /* 8. Responsive Design */
+      @media (max-width: 480px) {
+        .container {
+          padding: 25px 20px;
+        }
+
+        h1 {
+          font-size: 24px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>Password</h1>
+
+      <p class="description">Enter your username and password</p>
+
+      <div class="input-group">
+        <label for="username">Enter Username</label>
+        <input type="text" placeholder="user name" id="username" />
+      </div>
+
+      <div class="input-group">
+        <label for="password">Enter Password</label>
+        <input
+          type="password"
+          placeholder="Enter Your Password"
+          id="password"
+        />
+      </div>
+
+      <div class="input-group">
+        <label for="checkpassword">Confirm Password</label>
+        <input
+          type="password"
+          placeholder="Confirm Your Password"
+          id="checkpassword"
+        />
+      </div>
+
+      <div class="show-password">
+        <input type="checkbox" id="showpassword" />
+        <label for="showpassword">Show Password</label>
+      </div>
+
+      <button type="button" id="checkbutton">Check Password</button>
+    </div>
+
+    <script>
+      var password = document.getElementById("password");
+      var checkpassword = document.getElementById("checkpassword");
+      var showpassword = document.getElementById("showpassword");
+
+      showpassword.addEventListener("change", function () {
+        if (showpassword.checked) {
+          password.type = "text";
+          checkpassword.type = "text";
+        } else {
+          password.type = "password";
+          checkpassword.type = "password";
+        }
+      });
+
+      var checkbutton = document.getElementById("checkbutton");
+
+      checkbutton.addEventListener("click", function () {
+        if (password.value === checkpassword.value) {
+          alert("Password Matched!");
+        } else {
+          alert("Password Does Not Match!");
+        }
+      });
+    </script>
+  </body>
+</html>

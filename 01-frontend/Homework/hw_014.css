@@ -1,0 +1,71 @@
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body {
+    background-color: #f1f5f9;
+    font-family: 'Kantumruy Pro', 'Siemreap', Arial, sans-serif;
+    padding: 20px 0;
+}
+
+.container {
+    width: 800px;
+    margin: 0 auto;
+    
+}
+.content-1 {
+    width: 100%;
+    height: 170px;      
+    margin-bottom: 16px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;      
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.pic {
+    width: 30%;
+    height: 100%;
+    float: left;
+}
+
+.pic img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    display: block;
+}
+
+.text {
+    width: 70%;
+    height: 100%;
+    float: left;
+    padding: 12px 16px;
+}
+
+.text h2 {
+    font-size: 16px;
+    color: #1e293b;
+    line-height: 1.4;
+    margin-bottom: 6px;
+}
+
+.text .date {
+    color: #94a3b8;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.text hr {
+    border: none;
+    border-top: 1px solid #e2e8f0;
+    margin-bottom: 8px;
+}
+
+.text .desc {
+    color: #475569;
+    font-size: 13px;
+    line-height: 1.5;
+}

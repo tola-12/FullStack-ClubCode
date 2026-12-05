@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Employee Salary Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 30px;
+            color: #2563eb;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            color: #64748b;
+        }
+
+        .salary-form,
+        .result-section {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        h2 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #334155;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            font-size: 14px;
+            font-weight: bold;
+            color: #475569;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        .form-group input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 7px;
+            background: #2563eb;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 700px;
+        }
+
+        th,
+        td {
+            padding: 14px 12px;
+            text-align: center;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background: #eff6ff;
+            color: #1d4ed8;
+            font-size: 14px;
+        }
+
+        td {
+            font-size: 14px;
+        }
+
+        tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px 10px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .salary-form,
+            .result-section {
+                padding: 18px;
+            }
+
+            header h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Employee Salary Calculator</h1>
+            <p>Calculate employee monthly salary</p>
+        </header>
+
+        <section class="salary-form">
+            <h2>Employee Information</h2>
+
+            <div class="form-group">
+                <label for="employeeName">Employee Name</label>
+                <input type="text" id="employeeName" value="Dara" />
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="basicSalary">Basic Salary ($)</label>
+                    <input type="number" id="basicSalary" value="300" />
+                </div>
+
+                <div class="form-group">
+                    <label for="workDay">Working Days</label>
+                    <input type="number" id="workDay" value="26" />
+                </div>
+
+                <div class="form-group">
+                    <label for="workHour">Working Hours / Day</label>
+                    <input type="number" id="workHour" value="8" />
+                </div>
+
+                <div class="form-group">
+                    <label for="absent">Absent Days</label>
+                    <input type="number" id="absent" value="3" />
+                </div>
+
+                <div class="form-group">
+                    <label for="otHours">OT Hours</label>
+                    <input type="number" id="otHours" value="30" />
+                </div>
+
+                <div class="form-group">
+                    <label for="otRate">OT Rate (x)</label>
+                    <input type="number" id="otRate" value="2" />
+                </div>
+
+                <div class="form-group">
+                    <label for="bonus">Bonus ($)</label>
+                    <input type="number" id="bonus" value="20" />
+                </div>
+
+                <div class="form-group">
+                    <label for="otherDeduction">Other Deduction ($)</label>
+                    <input type="number" id="otherDeduction" value="5" />
+                </div>
+
+                <div class="form-group">
+                    <label for="lateMinutes">Late (Minutes)</label>
+                    <input type="number" id="lateMinutes" value="120" />
+                </div>
+            </div>
+
+            <button type="button" id="calculateBtn" onclick="calculateBasicSalary()">
+                Calculate Salary
+            </button>
+            <button type="button" id="clear">Clear</button>
+        </section>
+
+        <section class="result-section">
+            <h2>Salary Summary</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Basic Salary</th>
+                            <th>OT Amount</th>
+                            <th>Deduction</th>
+                            <th>Tax</th>
+                            <th>Final Salary</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="salaryResult">
+                        <tr>
+                            <td>Dara</td>
+                            <td>--</td>
+                            <td>--</td>
+                            <td>--</td>
+                            <td>--</td>
+                            <td>--</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</body>
+<script>
+    function calculateBasicSalary() {
+        const employeeName = document.getElementById("employeeName");
+        const basicSalary = Number(document.getElementById("basicSalary").value);
+        const workDay = Number(document.getElementById("workDay").value);
+        const absent = Number(document.getElementById("absent").value);
+
+        const actualWorkDay = workDay - absent;
+        const dailySalary = basicSalary / workDay;
+        const salary = dailySalary * actualWorkDay;
+        return salary;
+    }
+
+    function calculateOTAmount() {
+        const basicSalary = Number(document.getElementById("basicSalary").value);
+        const workDay = Number(document.getElementById("workDay").value);
+        const workHour = Number(document.getElementById("workHour").value);
+        const otHours = Number(document.getElementById("otHours").value);
+        const otRate = Number(document.getElementById("otRate").value);
+
+        const dailySalary = basicSalary / workDay;
+        const hourlySalary = dailySalary / workHour;
+
+        const otAmount = hourlySalary * otHours * otRate;
+        return otAmount;
+    }
+
+    function calculateLateDeduction() {
+        const basicSalary = Number(document.getElementById("basicSalary").value);
+        const workDay = Number(document.getElementById("workDay").value);
+        const workHour = Number(document.getElementById("workHour").value);
+        const lateMinutes = Number(document.getElementById("lateMinutes").value);
+
+        const latededuction =
+            (basicSalary / workDay / workHour) * (lateMinutes / 60);
+
+        return latededuction;
+    }
+
+    function calculateTotalAmount() {
+        const basicSalary = Number(document.getElementById("basicSalary").value);
+        const workDay = Number(document.getElementById("workDay").value);
+        const workHour = Number(document.getElementById("workHour").value);
+        const otHours = Number(document.getElementById("otHours").value);
+        const otRate = Number(document.getElementById("otRate").value);
+        const absent = Number(document.getElementById("absent").value);
+        const lateMinutes = Number(document.getElementById("lateMinutes").value);
+        const otherDeduction = Number(
+            document.getElementById("otherDeduction").value,
+        );
+        const bonus = Number(document.getElementById("bonus").value);
+
+        const actualWorkDay = workDay - absent;
+        const dailySalary = basicSalary / workDay;
+        const salary = dailySalary * actualWorkDay;
+
+        const hourlySalary = dailySalary / workHour;
+        const otAmount = hourlySalary * otHours * otRate;
+
+        const latededuction =
+            (basicSalary / workDay / workHour) * (lateMinutes / 60);
+
+        const totalAmount =
+            Number(salary) +
+            Number(otAmount) +
+            Number(bonus) -
+            Number(latededuction) -
+            Number(otherDeduction);
+        return totalAmount;
+    }
+
+    function calculateTaxAmount() {
+        let exchangeRate = 4000;
+        let tax = 0;
+        const basicSalary = Number(document.getElementById("basicSalary").value);
+        const workDay = Number(document.getElementById("workDay").value);
+        const workHour = Number(document.getElementById("workHour").value);
+        const otHours = Number(document.getElementById("otHours").value);
+        const otRate = Number(document.getElementById("otRate").value);
+        const absent = Number(document.getElementById("absent").value);
+        const lateMinutes = Number(document.getElementById("lateMinutes").value);
+        const otherDeduction = Number(
+            document.getElementById("otherDeduction").value,
+        );
+        const bonus = Number(document.getElementById("bonus").value);
+
+        const actualWorkDay = workDay - absent;
+        const dailySalary = basicSalary / workDay;
+        const salary = dailySalary * actualWorkDay;
+
+        const hourlySalary = dailySalary / workHour;
+        const otAmount = hourlySalary * otHours * otRate;
+
+        const latededuction =
+            (basicSalary / workDay / workHour) * (lateMinutes / 60);
+
+        const totalAmount =
+            Number(salary) +
+            Number(otAmount) +
+            Number(bonus) -
+            Number(latededuction) -
+            Number(otherDeduction);
+
+        const totalKHR = exchangeRate * totalAmount;
+
+        const taxUSD = taxKHR / exchangeRate;
+
+        return taxUSD;
+
+        if (totalKHR <= 1500000) {
+            tax = totalKHR * 0;
+        } else if (totalKHR > 1500000 && totalKHR <= 2200000) {
+            tax = totalKHR * 0.1;
+        } else if (totalKHR > 2200000 && totalKHR <= 3500000) {
+            tax = totalKHR * 0.15;
+        } else {
+            tax = totalKHR * 0.2;
+        }
+        return tax;
+    }
+
+    function calculateFinalSalary() {
+        const total = calculateTotalAmount();
+        const tax = calculateTaxAmount();
+
+        const finalSalary = total - tax;
+
+        return finalSalary;
+    }
+
+    const calculateBtn = document.getElementById("calculateBtn");
+
+    calculateBtn.addEventListener("click", function () {
+        const result = calculateFinalSalary();
+
+    
+    });
+</script>
+
+</html>

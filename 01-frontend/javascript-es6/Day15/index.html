@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Array Map</title>
+</head>
+<body>
+
+    <div id="output"></div>
+
+    <script>
+        // index:         0       1       2        3
+        const colors = ["red", "zone", "blue", "yellow"];
+
+        const htmlContent = colors.map(item => `${item} <br>`).join("");
+
+        document.getElementById("output").innerHTML = htmlContent;
+    </script>
+</body>
+</html>
