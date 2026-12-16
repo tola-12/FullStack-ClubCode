@@ -22,9 +22,17 @@
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/responsive.css" />
 
-    <!-- JavaScript (Load dependencies first with defer) -->
+    <!-- 1. Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+
+    <!-- 2. Project Modules (តាមលំដាប់) -->
     <script src="js/storage.js" defer></script>
+    <script src="js/api.js" defer></script>
+    <script src="js/budgets.js" defer></script>
     <script src="js/transactions.js" defer></script>
+    <script src="js/reports.js" defer></script>
+
+    <!-- 3. Main Controller នៅក្រោមគេបង្អស់ -->
     <script src="js/app.js" defer></script>
   </head>
 
@@ -97,6 +105,18 @@
             >
               ♧
             </button>
+
+            <!-- Currency Converter Dropdown (Live API) -->
+            <select
+              id="currency-selector"
+              class="currency-select"
+              aria-label="Select Currency"
+            >
+              <option value="USD">🇺🇸 USD ($)</option>
+              <option value="KHR">🇰🇭 KHR (៛)</option>
+              <option value="THB">🇹🇭 THB (฿)</option>
+              <option value="EUR">🇪🇺 EUR (€)</option>
+            </select>
 
             <div class="header-date" id="current-date">December 2026</div>
           </div>
@@ -179,8 +199,8 @@
                 </select>
               </div>
 
-              <div class="chart-placeholder" id="dashboard-chart">
-                <p>Chart will appear here</p>
+              <div class="chart-wrapper">
+                <canvas id="dashboard-chart"></canvas>
               </div>
             </section>
 
@@ -242,68 +262,101 @@
         </section>
 
         <!-- ================= 2. TRANSACTIONS SECTION (SPA View) ================= -->
-            <section id="transactions" class="page-section" hidden>
-                <div class="section-heading">
-                    <div>
-                        <h2>All Transactions</h2>
-                        <p>Manage, search, and filter your income and expenses.</p>
-                    </div>
-                    <button class="primary-btn" id="open-transaction-modal-2">
-                        + Add Transaction
-                    </button>
-                </div>
+        <section id="transactions" class="page-section" hidden>
+          <div class="section-heading">
+            <div>
+              <h2>All Transactions</h2>
+              <p>Manage, search, and filter your income and expenses.</p>
+            </div>
+            <button class="primary-btn" id="open-transaction-modal-2">
+              + Add Transaction
+            </button>
+          </div>
 
-                <!-- របារស្វែងរក និងច្រោះទិន្នន័យ (Search & Filter Bar) -->
-                <div class="content-card filter-bar">
-                    <input type="text" id="search-input" placeholder="Search by title or note...">
+          <!-- របារស្វែងរក និងច្រោះទិន្នន័យ (Search & Filter Bar) -->
+          <div class="content-card filter-bar">
+            <input
+              type="text"
+              id="search-input"
+              placeholder="Search by title or note..."
+            />
 
-                    <select id="filter-type">
-                        <option value="all">All Types</option>
-                        <option value="income">Income Only</option>
-                        <option value="expense">Expense Only</option>
-                    </select>
+            <select id="filter-type">
+              <option value="all">All Types</option>
+              <option value="income">Income Only</option>
+              <option value="expense">Expense Only</option>
+            </select>
 
-                    <select id="filter-category">
-                        <option value="all">All Categories</option>
-                        <option value="Food">Food</option>
-                        <option value="Salary">Salary</option>
-                        <option value="Transport">Transport</option>
-                        <option value="Shopping">Shopping</option>
-                        <option value="Freelance">Freelance</option>
-                        <option value="Bills">Bills</option>
-                        <option value="Other">Other</option>
-                    </select>
-                </div>
+            <select id="filter-category">
+              <option value="all">All Categories</option>
+              <option value="Food">Food</option>
+              <option value="Salary">Salary</option>
+              <option value="Transport">Transport</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Freelance">Freelance</option>
+              <option value="Bills">Bills</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
 
-                <!-- តារាងបង្ហាញប្រតិបត្តិការទាំងអស់ -->
-                <div class="content-card table-container">
-                    <table class="transactions-table">
-                        <thead>
-                            <tr>
-                                <th>Transaction</th>
-                                <th>Category</th>
-                                <th>Date</th>
-                                <th>Amount</th>
-                                <th>Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody id="all-transactions-body">
-                            <!-- JavaScript នឹងបញ្ចូលជួរឈរ (Rows) នៅទីនេះ -->
-                        </tbody>
-                    </table>
-                </div>
-            </section>
+          <!-- តារាងបង្ហាញប្រតិបត្តិការទាំងអស់ -->
+          <div class="content-card table-container">
+            <table class="transactions-table">
+              <thead>
+                <tr>
+                  <th>Transaction</th>
+                  <th>Category</th>
+                  <th>Date</th>
+                  <th>Amount</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="all-transactions-body">
+                <!-- JavaScript នឹងបញ្ចូលជួរឈរ (Rows) នៅទីនេះ -->
+              </tbody>
+            </table>
+          </div>
+        </section>
 
         <!-- ================= 3. BUDGETS SECTION (SPA View) ================= -->
         <section id="budgets" class="page-section" hidden>
           <div class="section-heading">
             <div>
               <h2>Budget Management</h2>
-              <p>Set spending limits and track category budgets.</p>
+              <p>Set spending limits and track category progress.</p>
             </div>
           </div>
-          <div class="content-card" id="budgets-container">
-            <p>Budget planner will be built in Phase 5.</p>
+
+          <!-- ផ្ទាំងកំណត់ថវិកា (Set Budget Form) -->
+          <div class="content-card" style="margin-bottom: 24px">
+            <h3 style="font-size: 16px; margin-bottom: 14px">
+              Set Category Budget Limit (USD)
+            </h3>
+            <form id="budget-form" class="filter-bar" style="margin-bottom: 0">
+              <select id="budget-category" required>
+                <option value="Food">🍔 Food & Dining</option>
+                <option value="Transport">🚕 Transportation</option>
+                <option value="Shopping">🛍️ Shopping</option>
+                <option value="Bills">🧾 Bills & Utilities</option>
+                <option value="Other">💰 Other</option>
+              </select>
+
+              <input
+                type="number"
+                id="budget-limit"
+                step="1"
+                min="1"
+                placeholder="Monthly limit in USD (e.g., 200)"
+                required
+              />
+
+              <button type="submit" class="primary-btn">Save Budget</button>
+            </form>
+          </div>
+
+          <!-- បញ្ជី Progress Bars តាមប្រភេទនីមួយៗ -->
+          <div class="budget-grid" id="budgets-list">
+            <!-- JavaScript នឹងបង្ហាញ Progress Cards នៅទីនេះ -->
           </div>
         </section>
 
@@ -311,93 +364,169 @@
         <section id="reports" class="page-section" hidden>
           <div class="section-heading">
             <div>
-              <h2>Financial Reports</h2>
-              <p>Analyze monthly trends and category breakdowns.</p>
+              <h2>Financial Reports & Analytics</h2>
+              <p>Visual breakdown of your spending habits and cash flow.</p>
             </div>
           </div>
-          <div class="content-card" id="reports-container">
-            <p>Analytics charts will be built in Phase 6.</p>
+
+          <div class="dashboard-grid">
+            <div class="content-card">
+              <div class="card-heading">
+                <div>
+                  <h3>Expenses by Category</h3>
+                  <p>Where your money goes</p>
+                </div>
+              </div>
+              <div class="chart-wrapper" style="height: 300px">
+                <canvas id="category-chart"></canvas>
+              </div>
+            </div>
+
+            <div class="content-card">
+              <div class="card-heading">
+                <div>
+                  <h3>Financial Health Summary</h3>
+                  <p>Key metrics calculated from your records</p>
+                </div>
+              </div>
+              <div id="financial-insights" class="insights-list"></div>
+            </div>
           </div>
         </section>
 
         <!-- ================= 5. SETTINGS SECTION (SPA View) ================= -->
-        <section id="settings" class="page-section" hidden>
-          <div class="section-heading">
-            <div>
-              <h2>Settings</h2>
-              <p>Customize preferences and manage stored data.</p>
-            </div>
-          </div>
-          <div class="content-card" id="settings-container">
-            <p>Theme toggle & data export options will be added here.</p>
-          </div>
-        </section>
+            <section id="settings" class="page-section" hidden>
+                <div class="section-heading">
+                    <div>
+                        <h2>Settings</h2>
+                        <p>Customize your theme and manage stored application data.</p>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <!-- 1. Theme Preferences (Dark / Light Mode) -->
+                    <div class="content-card">
+                        <div class="card-heading">
+                            <div>
+                                <h3>Appearance</h3>
+                                <p>Switch between Light and Dark theme</p>
+                            </div>
+                        </div>
+
+                        <div class="insight-item">
+                            <div>
+                                <strong>Dark Mode</strong>
+                                <p style="font-size: 12px; color: var(--text-muted);">Reduce eye strain in low-light environments</p>
+                            </div>
+                            <button type="button" class="secondary-btn" id="theme-toggle-btn">
+                                🌙 Enable Dark Mode
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 2. Data Management (Reset / Clear LocalStorage) -->
+                    <div class="content-card">
+                        <div class="card-heading">
+                            <div>
+                                <h3>Data Management</h3>
+                                <p>Manage your local browser storage</p>
+                            </div>
+                        </div>
+
+                        <div class="insight-item" style="margin-bottom: 12px;">
+                            <div>
+                                <strong>Restore Sample Data</strong>
+                                <p style="font-size: 12px; color: var(--text-muted);">Reset transactions and budgets to demo values</p>
+                            </div>
+                            <button type="button" class="secondary-btn" id="reset-data-btn">
+                                ↻ Reset Demo
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
       </main>
     </div>
 
     <!-- ================= ADD / EDIT TRANSACTION MODAL ================= -->
     <div class="modal-overlay" id="transaction-modal" hidden>
-        <div class="modal-card">
-            <div class="modal-header">
-                <h3 id="modal-title">Add New Transaction</h3>
-                <button class="close-modal-btn" id="close-modal-btn">&times;</button>
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 id="modal-title">Add New Transaction</h3>
+          <button class="close-modal-btn" id="close-modal-btn">&times;</button>
+        </div>
+
+        <form id="transaction-form">
+          <!-- រក្សាទុក ID នៅពេលកែប្រែ (Edit) -->
+          <input type="hidden" id="transaction-id" />
+
+          <div class="form-group">
+            <label for="trans-type">Type</label>
+            <select id="trans-type" required>
+              <option value="expense">Expense (-)</option>
+              <option value="income">Income (+)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="trans-title">Title</label>
+            <input
+              type="text"
+              id="trans-title"
+              placeholder="e.g., Lunch, Monthly Salary"
+              required
+            />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="trans-amount">Amount ($)</label>
+              <input
+                type="number"
+                id="trans-amount"
+                step="0.01"
+                min="0.01"
+                placeholder="0.00"
+                required
+              />
             </div>
 
-            <form id="transaction-form">
-                <!-- រក្សាទុក ID នៅពេលកែប្រែ (Edit) -->
-                <input type="hidden" id="transaction-id">
+            <div class="form-group">
+              <label for="trans-category">Category</label>
+              <select id="trans-category" required>
+                <option value="Food">Food</option>
+                <option value="Salary">Salary</option>
+                <option value="Transport">Transport</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Freelance">Freelance</option>
+                <option value="Bills">Bills</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
 
-                <div class="form-group">
-                    <label for="trans-type">Type</label>
-                    <select id="trans-type" required>
-                        <option value="expense">Expense (-)</option>
-                        <option value="income">Income (+)</option>
-                    </select>
-                </div>
+          <div class="form-group">
+            <label for="trans-date">Date</label>
+            <input type="date" id="trans-date" required />
+          </div>
 
-                <div class="form-group">
-                    <label for="trans-title">Title</label>
-                    <input type="text" id="trans-title" placeholder="e.g., Lunch, Monthly Salary" required>
-                </div>
+          <div class="form-group">
+            <label for="trans-note">Note (Optional)</label>
+            <input
+              type="text"
+              id="trans-note"
+              placeholder="Short description..."
+            />
+          </div>
 
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="trans-amount">Amount ($)</label>
-                        <input type="number" id="trans-amount" step="0.01" min="0.01" placeholder="0.00" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="trans-category">Category</label>
-                        <select id="trans-category" required>
-                            <option value="Food">Food</option>
-                            <option value="Salary">Salary</option>
-                            <option value="Transport">Transport</option>
-                            <option value="Shopping">Shopping</option>
-                            <option value="Freelance">Freelance</option>
-                            <option value="Bills">Bills</option>
-                            <option value="Other">Other</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label for="trans-date">Date</label>
-                    <input type="date" id="trans-date" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="trans-note">Note (Optional)</label>
-                    <input type="text" id="trans-note" placeholder="Short description...">
-                </div>
-
-                <div class="modal-actions">
-                    <button type="button" class="secondary-btn" id="cancel-modal-btn">Cancel</button>
-                    <button type="submit" class="primary-btn">Save Transaction</button>
-                </div>
-            </form>
-        </div>
+          <div class="modal-actions">
+            <button type="button" class="secondary-btn" id="cancel-modal-btn">
+              Cancel
+            </button>
+            <button type="submit" class="primary-btn">Save Transaction</button>
+          </div>
+        </form>
+      </div>
     </div>
-
-    
   </body>
 </html>
