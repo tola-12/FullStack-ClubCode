@@ -1,0 +1,52 @@
+/* =========================================================
+   RESPONSIVE LAYOUTS (សម្រាប់អេក្រង់តូចជាង Desktop)
+   ========================================================= */
+
+/* 1. អេក្រង់ Tablet (តូចជាង 1024px) */
+@media (max-width: 1024px) {
+    /* ប្តូរកាតទាំង ៤ មកជា ២ ជួរឈរ */
+    .summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* ប្តូរ Chart និង Recent Transactions មកតម្រៀបលើក្រោម */
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 2. អេក្រង់ទូរសព្ទដៃ (តូចជាង 768px) */
+@media (max-width: 768px) {
+    .app-container {
+        flex-direction: column;
+    }
+
+    /* បង្រួម Sidebar មកជារបារខាងលើ */
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: static;
+        padding: 16px;
+    }
+
+    .sidebar-nav {
+        display: flex;
+        overflow-x: auto; /* អាចអូសឆ្វេងស្តាំបានលើទូរសព្ទ */
+        gap: 8px;
+        margin-top: 12px;
+    }
+
+    .nav-label,
+    .sidebar-footer {
+        display: none; /* លាក់ផ្នែកមិនចាំបាច់លើអេក្រង់តូច */
+    }
+
+    .main-content {
+        padding: 20px 16px;
+    }
+
+    /* ប្តូរកាតមកជា ១ ជួរឈរពេញ */
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+}
