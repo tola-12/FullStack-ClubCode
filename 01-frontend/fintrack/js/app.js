@@ -26,6 +26,13 @@ function switchSection(targetId) {
         document.getElementById("page-title").textContent = pageHeaders[targetId].title;
         document.getElementById("page-subtitle").textContent = pageHeaders[targetId].subtitle;
     }
+
+    // គូរក្រាហ្វិកឡើងវិញរាល់ពេលចូល Dashboard ឬ Reports ដើម្បីកុំឱ្យទំហំ Canvas = 0px
+    if (targetId === "dashboard" || targetId === "reports") {
+        if (typeof renderAllCharts === "function") {
+            renderAllCharts();
+        }
+    }
 }
 
 /* =========================================================
@@ -107,4 +114,71 @@ document.addEventListener("DOMContentLoaded", () => {
     // 5. Render Initial UI
     renderDashboard();
     renderTransactionsTable();
+
+    // 6. Live Currency Exchange API & Selector
+fetchLiveExchangeRates().then(() => {
+    renderDashboard();
+    renderTransactionsTable();
+    renderBudgets();
+});
+
+document.getElementById("currency-selector").addEventListener("change", (e) => {
+    currentCurrency = e.target.value;
+    renderDashboard();
+    renderTransactionsTable();
+    renderBudgets();
+});
+
+// 7. Budget Form Listener
+document.getElementById("budget-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const category = document.getElementById("budget-category").value;
+    const limit = document.getElementById("budget-limit").value;
+    setCategoryBudget(category, limit);
+    e.target.reset();
+});
+
+renderBudgets();
+
+
+renderDashboard();
+    renderTransactionsTable();
+    renderBudgets();
+    if (typeof renderAllCharts === "function") {
+        renderAllCharts();
+    }
+
+
+
+    // 8. Dark Mode Toggle (រក្សាទុកជម្រើសក្នុង LocalStorage)
+    const themeToggleBtn = document.getElementById("theme-toggle-btn");
+    const savedTheme = localStorage.getItem("fintrack_theme");
+
+    if (savedTheme === "dark") {
+        document.body.classList.add("dark-mode");
+        themeToggleBtn.textContent = "☀️ Enable Light Mode";
+    }
+
+    themeToggleBtn.addEventListener("click", () => {
+        document.body.classList.toggle("dark-mode");
+        const isDark = document.body.classList.contains("dark-mode");
+        localStorage.setItem("fintrack_theme", isDark ? "dark" : "light");
+        themeToggleBtn.textContent = isDark ? "☀️ Enable Light Mode" : "🌙 Enable Dark Mode";
+    });
+
+    // 9. Reset Sample Data Button
+    document.getElementById("reset-data-btn").addEventListener("click", () => {
+        const confirmed = confirm("Reset all transactions and budgets back to sample demo data?");
+        if (!confirmed) return;
+
+        transactions = resetStorageToDefault();
+        categoryBudgets = { ...DEFAULT_BUDGETS };
+        saveBudgetsToStorage();
+
+        renderDashboard();
+        renderTransactionsTable();
+        renderBudgets();
+        renderAllCharts();
+        alert("Demo data restored!");
+    });
 });
