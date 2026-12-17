@@ -1,0 +1,44 @@
+/* =========================================================
+   DARK MODE THEME OVERRIDES (ប្តូរពណ៌ Deep Navy + Emerald Green ពេលបើក Dark Mode)
+   ========================================================= */
+body.dark-mode {
+    --bg-main: #070d19;
+    --bg-sidebar: #040811;
+    --bg-card: #0e172a;
+    --bg-subtle: #162238;
+
+    --primary: #3b82f6;
+    --primary-hover: #2563eb;
+    --primary-soft: rgba(59, 130, 246, 0.16);
+
+    --accent-green: #10b981;
+    --accent-green-hover: #059669;
+    --accent-green-soft: rgba(16, 185, 129, 0.16);
+
+    --success: #10b981;
+    --success-soft: rgba(16, 185, 129, 0.16);
+
+    --danger: #f87171;
+    --danger-soft: rgba(248, 113, 113, 0.16);
+
+    --warning: #38bdf8;
+    --warning-soft: rgba(56, 189, 248, 0.16);
+
+    --text-dark: #f8fafc;
+    --text-body: #e2e8f0;
+    --text-muted: #94a3b8;
+
+    --border-color: #1e293b;
+    --border-strong: #334155;
+}
+
+body.dark-mode input,
+body.dark-mode select {
+    background-color: #091120;
+    color: #f8fafc;
+    border-color: #293852;
+}
+
+body.dark-mode input::placeholder {
+    color: var(--text-muted);
+}

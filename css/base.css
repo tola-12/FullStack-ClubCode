@@ -1,0 +1,46 @@
+/* =========================================================
+   RESET, BASE STYLES & APP SHELL (សម្អាតគម្លាតដើម និងរៀបចំ Base Typography)
+   ========================================================= */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-dark);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Keep hidden sections and modals hidden even when flex/grid rules exist */
+.page-section[hidden],
+.modal-overlay[hidden] {
+    display: none;
+}
+
+/* Align currency numbers cleanly */
+#total-balance,
+#total-income,
+#total-expense,
+#monthly-budget,
+.income-amount,
+.expense-amount,
+.budget-header strong {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Clear keyboard focus indicator */
+:is(a, button, input, select):focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}

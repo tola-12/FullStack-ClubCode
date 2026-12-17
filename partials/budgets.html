@@ -1,0 +1,41 @@
+<!-- ================= 3. BUDGETS VIEW (ទំព័រកំណត់កញ្ចប់ថវិកា) ================= -->
+<section id="budgets" class="page-section" hidden>
+  <div class="section-heading">
+    <div>
+      <h2>Budget Management</h2>
+      <p>Set monthly limits and track spending progress per category.</p>
+    </div>
+  </div>
+
+  <!-- Set / Update Budget Form -->
+  <div class="content-card section-spacer">
+    <h3 class="card-subtitle">Set Category Budget Limit (Base USD)</h3>
+    <form id="budget-form" class="filter-bar filter-bar-compact">
+      <select id="budget-category" aria-label="Budget category" required>
+        <option value="Food">Food &amp; Dining</option>
+        <option value="Transport">Transportation</option>
+        <option value="Shopping">Shopping</option>
+        <option value="Bills">Bills &amp; Utilities</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <input
+        type="number"
+        id="budget-limit"
+        step="1"
+        min="1"
+        placeholder="Monthly limit in USD (e.g., 200)"
+        aria-label="Monthly budget limit in USD"
+        required
+      />
+
+      <button type="submit" class="primary-btn">
+        <i class="fa-solid fa-check" aria-hidden="true"></i>
+        <span>Save Budget</span>
+      </button>
+    </form>
+  </div>
+
+  <!-- Category Budget Progress Cards -->
+  <div class="budget-grid" id="budgets-list"></div>
+</section>
