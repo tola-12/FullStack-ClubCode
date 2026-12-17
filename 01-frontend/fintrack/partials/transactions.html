@@ -1,0 +1,81 @@
+<!-- ================= 2. TRANSACTIONS VIEW (ទំព័រប្រតិបត្តិការទាំងអស់) ================= -->
+<section id="transactions" class="page-section" hidden>
+  <div class="section-heading">
+    <div>
+      <h2>All Transactions</h2>
+      <p>Search, filter, edit, or delete your income and expenses.</p>
+    </div>
+
+    <div class="heading-actions">
+      <button
+        type="button"
+        class="secondary-btn"
+        id="export-csv-btn"
+      >
+        <i class="fa-solid fa-file-csv" aria-hidden="true"></i>
+        <span>Export CSV</span>
+      </button>
+
+      <button
+        type="button"
+        class="primary-btn"
+        id="open-transaction-modal-2"
+      >
+        <i class="fa-solid fa-plus" aria-hidden="true"></i>
+        <span>Add Transaction</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Search & Filter Controls -->
+  <div class="content-card filter-bar">
+    <input
+      type="text"
+      id="search-input"
+      placeholder="Search by title or note..."
+      aria-label="Search transactions"
+    />
+
+    <select id="filter-type" aria-label="Filter by transaction type">
+      <option value="all">All Types</option>
+      <option value="income">Income Only</option>
+      <option value="expense">Expense Only</option>
+    </select>
+
+    <select id="filter-category" aria-label="Filter by category">
+      <option value="all">All Categories</option>
+      <option value="Food">Food</option>
+      <option value="Salary">Salary</option>
+      <option value="Transport">Transport</option>
+      <option value="Shopping">Shopping</option>
+      <option value="Freelance">Freelance</option>
+      <option value="Bills">Bills</option>
+      <option value="Other">Other</option>
+    </select>
+
+    <button
+      type="button"
+      class="secondary-btn"
+      id="reset-filters-btn"
+    >
+      <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+      <span>Reset Filters</span>
+    </button>
+  </div>
+
+  <!-- Transactions Data Table -->
+  <div class="content-card table-container">
+    <table class="transactions-table">
+      <thead>
+        <tr>
+          <th>Transaction</th>
+          <th>Category</th>
+          <th>Date</th>
+          <th>Amount</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="all-transactions-body"></tbody>
+    </table>
+  </div>
+</section>

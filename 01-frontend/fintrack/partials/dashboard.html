@@ -1,0 +1,111 @@
+<!-- ================= 1. DASHBOARD VIEW (ទំព័រដើមសង្ខេបទិន្នន័យ) ================= -->
+<section id="dashboard" class="page-section active">
+  <div class="section-heading">
+    <div>
+      <h2>Financial Overview</h2>
+      <p>Track your all-time balance, cash flow, and monthly budget.</p>
+    </div>
+
+    <button
+      type="button"
+      class="primary-btn"
+      id="open-transaction-modal"
+    >
+      <i class="fa-solid fa-plus" aria-hidden="true"></i>
+      <span>Add Transaction</span>
+    </button>
+  </div>
+
+  <!-- 4 Summary Metric Cards -->
+  <div class="summary-grid">
+    <article class="summary-card">
+      <div class="card-top">
+        <span>Total Balance</span>
+        <span class="card-icon balance-icon" aria-hidden="true">
+          <i class="fa-solid fa-dollar-sign"></i>
+        </span>
+      </div>
+      <h2 id="total-balance">$0.00</h2>
+      <p class="card-description">Income minus expenses</p>
+    </article>
+
+    <article class="summary-card">
+      <div class="card-top">
+        <span>Total Income</span>
+        <span class="card-icon income-icon" aria-hidden="true">
+          <i class="fa-solid fa-arrow-trend-up"></i>
+        </span>
+      </div>
+      <h2 id="total-income">$0.00</h2>
+      <p class="card-description positive" id="income-count">
+        0 income entries
+      </p>
+    </article>
+
+    <article class="summary-card">
+      <div class="card-top">
+        <span>Total Expenses</span>
+        <span class="card-icon expense-icon" aria-hidden="true">
+          <i class="fa-solid fa-arrow-trend-down"></i>
+        </span>
+      </div>
+      <h2 id="total-expense">$0.00</h2>
+      <p class="card-description negative" id="expense-count">
+        0 expense entries
+      </p>
+    </article>
+
+    <article class="summary-card">
+      <div class="card-top">
+        <span>Monthly Budget</span>
+        <span class="card-icon savings-icon" aria-hidden="true">
+          <i class="fa-solid fa-chart-simple"></i>
+        </span>
+      </div>
+      <h2 id="monthly-budget">$0.00</h2>
+      <p class="card-description" id="budget-summary-desc">
+        Combined category limits
+      </p>
+    </article>
+  </div>
+
+  <!-- Lower Dashboard: Chart + Recent Transactions -->
+  <div class="dashboard-grid">
+    <section class="content-card chart-card">
+      <div class="card-heading">
+        <div>
+          <h3>Income vs Expenses</h3>
+          <p>Filtered by selected period</p>
+        </div>
+
+        <select id="chart-period" aria-label="Chart period">
+          <option value="week">This Week</option>
+          <option value="month" selected>This Month</option>
+          <option value="year">This Year</option>
+        </select>
+      </div>
+
+      <div class="chart-wrapper">
+        <canvas id="dashboard-chart"></canvas>
+      </div>
+    </section>
+
+    <section class="content-card transactions-card">
+      <div class="card-heading">
+        <div>
+          <h3>Recent Transactions</h3>
+          <p>Latest 4 recorded items</p>
+        </div>
+
+        <a
+          href="#transactions"
+          class="view-all-link"
+          data-target="transactions"
+          >View All</a
+        >
+      </div>
+
+      <div class="transaction-list" id="recent-transactions-list"></div>
+    </section>
+  </div>
+</section>

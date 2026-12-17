@@ -1,52 +1,93 @@
 /* =========================================================
-   RESPONSIVE LAYOUTS (សម្រាប់អេក្រង់តូចជាង Desktop)
+   RESPONSIVE LAYOUTS (រៀបចំអេក្រង់ Tablet <= 1024px & Mobile <= 768px)
    ========================================================= */
 
-/* 1. អេក្រង់ Tablet (តូចជាង 1024px) */
+/* 1. Tablet Layout (<= 1024px) */
 @media (max-width: 1024px) {
-    /* ប្តូរកាតទាំង ៤ មកជា ២ ជួរឈរ */
     .summary-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 
-    /* ប្តូរ Chart និង Recent Transactions មកតម្រៀបលើក្រោម */
     .dashboard-grid {
         grid-template-columns: 1fr;
     }
+
+    .main-content {
+        padding: 24px 24px 36px;
+    }
 }
 
-/* 2. អេក្រង់ទូរសព្ទដៃ (តូចជាង 768px) */
+/* 2. Mobile Layout (<= 768px) */
 @media (max-width: 768px) {
     .app-container {
         flex-direction: column;
     }
 
-    /* បង្រួម Sidebar មកជារបារខាងលើ */
     .sidebar {
         width: 100%;
         height: auto;
         position: static;
-        padding: 16px;
+        padding: 14px 16px;
+    }
+
+    .logo {
+        padding-bottom: 12px;
     }
 
     .sidebar-nav {
         display: flex;
-        overflow-x: auto; /* អាចអូសឆ្វេងស្តាំបានលើទូរសព្ទ */
+        flex-direction: row;
+        overflow-x: auto;
         gap: 8px;
-        margin-top: 12px;
+        margin-top: 10px;
+        padding-bottom: 4px;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .nav-link {
+        margin-bottom: 0;
+        white-space: nowrap;
+        flex-shrink: 0;
+        padding: 9px 12px;
     }
 
     .nav-label,
     .sidebar-footer {
-        display: none; /* លាក់ផ្នែកមិនចាំបាច់លើអេក្រង់តូច */
+        display: none;
     }
 
     .main-content {
-        padding: 20px 16px;
+        padding: 20px 16px 32px;
     }
 
-    /* ប្តូរកាតមកជា ១ ជួរឈរពេញ */
-    .summary-grid {
+    .summary-grid,
+    .budget-grid,
+    .form-row {
         grid-template-columns: 1fr;
+    }
+
+    .section-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .top-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        margin-bottom: 22px;
+    }
+
+    .header-actions {
+        flex-wrap: wrap;
+        width: 100%;
+    }
+
+    .chart-wrapper {
+        height: 220px;
+    }
+
+    .chart-wrapper-lg {
+        height: 250px;
     }
 }

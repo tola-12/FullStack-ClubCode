@@ -1,35 +1,64 @@
 /* =========================================================
-   1. LOAD INITIAL TRANSACTIONS FROM LOCALSTORAGE
+   TRANSACTIONS MODULE (ទិន្នន័យ សង្ខេប តារាង និង CRUD)
    ========================================================= */
 let transactions = loadTransactionsFromStorage();
 
-/* =========================================================
-   2. HELPER: CATEGORY ICON
-   ========================================================= */
-function getCategoryIcon(category) {
-  const icons = {
-    Food: "🍔",
-    Salary: "💼",
-    Transport: "🚕",
-    Shopping: "🛍️",
-    Freelance: "💻",
-    Bills: "🧾",
-    Other: "💰",
-  };
-  return icons[category] || "💰";
+/**
+ * បំប្លែងតួអក្សរ HTML ពិសេសៗ ដើម្បីការពារ XSS មុនពេលបង្ហាញក្នុង DOM។
+ * Escape HTML special characters before rendering user input.
+ */
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }
 
-/* =========================================================
-   3. CALCULATE TOTALS (.filter & .reduce)
-   ========================================================= */
+/**
+ * Return Font Awesome icon markup for each transaction category.
+ */
+function getCategoryIconHtml(category) {
+  const icons = {
+    Food: '<i class="fa-solid fa-utensils" aria-hidden="true"></i>',
+    Salary: '<i class="fa-solid fa-sack-dollar" aria-hidden="true"></i>',
+    Transport: '<i class="fa-solid fa-car" aria-hidden="true"></i>',
+    Shopping: '<i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>',
+    Freelance: '<i class="fa-solid fa-laptop-code" aria-hidden="true"></i>',
+    Bills: '<i class="fa-solid fa-file-invoice-dollar" aria-hidden="true"></i>',
+    Other: '<i class="fa-solid fa-coins" aria-hidden="true"></i>',
+  };
+  return icons[category] || '<i class="fa-solid fa-wallet" aria-hidden="true"></i>';
+}
+
+/**
+ * Keep short code helper available if needed by reports or other helpers.
+ */
+function getCategoryBadgeCode(category) {
+  const codes = {
+    Food: "FD",
+    Salary: "SAL",
+    Transport: "TRN",
+    Shopping: "SHP",
+    Freelance: "FRL",
+    Bills: "BIL",
+    Other: "OTH",
+  };
+  return codes[category] || "FIN";
+}
+
+/**
+ * Compute all-time balance, income, and expense totals.
+ */
 function calculateFinancialSummary() {
   const totalIncome = transactions
     .filter((item) => item.type === "income")
-    .reduce((sum, item) => sum + item.amount, 0);
+    .reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
 
   const totalExpense = transactions
     .filter((item) => item.type === "expense")
-    .reduce((sum, item) => sum + item.amount, 0);
+    .reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
 
   return {
     totalBalance: totalIncome - totalExpense,
@@ -38,12 +67,15 @@ function calculateFinancialSummary() {
   };
 }
 
-/* =========================================================
-   4. RENDER DASHBOARD (Cards + Recent 4 Items)
-   ========================================================= */
+/**
+ * Render summary cards and the 4 most recent transactions on Dashboard.
+ */
 function renderDashboard() {
   const { totalBalance, totalIncome, totalExpense } =
     calculateFinancialSummary();
+
+  const incomeCount = transactions.filter((item) => item.type === "income").length;
+  const expenseCount = transactions.filter((item) => item.type === "expense").length;
 
   document.getElementById("total-balance").textContent =
     formatMoney(totalBalance);
@@ -55,11 +87,21 @@ function renderDashboard() {
     getTotalMonthlyBudget(),
   );
 
-  const recentList = document.getElementById("recent-transactions-list");
-  const recentItems = transactions.slice(0, 4);
+  const incomeCountEl = document.getElementById("income-count");
+  const expenseCountEl = document.getElementById("expense-count");
+  if (incomeCountEl) {
+    incomeCountEl.textContent = `${incomeCount} income ${incomeCount === 1 ? "entry" : "entries"}`;
+  }
+  if (expenseCountEl) {
+    expenseCountEl.textContent = `${expenseCount} expense ${expenseCount === 1 ? "entry" : "entries"}`;
+  }
 
+  const recentList = document.getElementById("recent-transactions-list");
+  if (!recentList) return;
+
+  const recentItems = transactions.slice(0, 4);
   if (recentItems.length === 0) {
-    recentList.innerHTML = `<p style="color: var(--text-muted); font-size: 14px;">No transactions yet.</p>`;
+    recentList.innerHTML = `<p class="setting-help-text">No transactions recorded yet.</p>`;
     return;
   }
 
@@ -67,26 +109,28 @@ function renderDashboard() {
     .map((item) => {
       const isIncome = item.type === "income";
       return `
-            <div class="transaction-item">
-                <div class="transaction-icon">${getCategoryIcon(item.category)}</div>
-                <div class="transaction-details">
-                    <h4>${item.title}</h4>
-                    <p>${item.date} • ${item.category}</p>
-                </div>
-                <strong class="${isIncome ? "income-amount" : "expense-amount"}">
-                    ${isIncome ? "+" : "-"}$${item.amount.toFixed(2)}
-                </strong>
-            </div>
-        `;
+        <div class="transaction-item">
+          <div class="transaction-icon">${getCategoryIconHtml(item.category)}</div>
+          <div class="transaction-details">
+            <h4>${escapeHtml(item.title)}</h4>
+            <p>${escapeHtml(item.date)} - ${escapeHtml(item.category)}</p>
+          </div>
+          <strong class="${isIncome ? "income-amount" : "expense-amount"}">
+            ${isIncome ? "+" : "-"}${formatMoney(item.amount)}
+          </strong>
+        </div>
+      `;
     })
     .join("");
 }
 
-/* =========================================================
-   5. RENDER FULL TRANSACTIONS TABLE (ជាមួយ Search & Filter)
-   ========================================================= */
+/**
+ * Render full transactions table using current search and filter inputs.
+ */
 function renderTransactionsTable() {
   const tableBody = document.getElementById("all-transactions-body");
+  if (!tableBody) return;
+
   const searchQuery = document
     .getElementById("search-input")
     .value.toLowerCase()
@@ -105,71 +149,117 @@ function renderTransactionsTable() {
   });
 
   if (filtered.length === 0) {
-    tableBody.innerHTML = `<tr><td colspan="5" style="text-align:center; color: var(--text-muted);">No matching transactions found.</td></tr>`;
+    tableBody.innerHTML = `<tr><td colspan="5" class="empty-table-cell">No matching transactions found.</td></tr>`;
     return;
   }
 
   tableBody.innerHTML = filtered
     .map((item) => {
       const isIncome = item.type === "income";
+      const noteMarkup = item.note
+        ? `<div class="setting-help-text">${escapeHtml(item.note)}</div>`
+        : "";
+
       return `
-            <tr>
-                <td>
-                    <strong>${getCategoryIcon(item.category)} ${item.title}</strong>
-                    <div style="font-size: 12px; color: var(--text-muted);">${item.note || ""}</div>
-                </td>
-                <td><span class="badge">${item.category}</span></td>
-                <td>${item.date}</td>
-                <td>
-                    <strong class="${isIncome ? "income-amount" : "expense-amount"}">
-                        ${isIncome ? "+" : "-"}$${item.amount.toFixed(2)}
-                    </strong>
-                </td>
-                <td>
-                    <button class="action-btn edit-btn" onclick="openEditModal(${item.id})">Edit</button>
-                    <button class="action-btn delete-btn" onclick="deleteTransaction(${item.id})">Delete</button>
-                </td>
-            </tr>
-        `;
+        <tr>
+          <td>
+            <strong>${escapeHtml(item.title)}</strong>
+            ${noteMarkup}
+          </td>
+          <td><span class="badge">${escapeHtml(item.category)}</span></td>
+          <td>${escapeHtml(item.date)}</td>
+          <td>
+            <strong class="${isIncome ? "income-amount" : "expense-amount"}">
+              ${isIncome ? "+" : "-"}${formatMoney(item.amount)}
+            </strong>
+          </td>
+          <td>
+            <button type="button" class="action-btn edit-btn" onclick="openEditModal(${item.id})">
+              <i class="fa-solid fa-pen" aria-hidden="true"></i>
+              <span>Edit</span>
+            </button>
+            <button type="button" class="action-btn delete-btn" onclick="deleteTransaction(${item.id})">
+              <i class="fa-solid fa-trash" aria-hidden="true"></i>
+              <span>Delete</span>
+            </button>
+          </td>
+        </tr>
+      `;
     })
     .join("");
 }
 
-/* =========================================================
-   6. ADD, EDIT & DELETE FUNCTIONS + SAVE TO LOCALSTORAGE
-   ========================================================= */
+/**
+ * Add a new transaction or update an existing one by ID.
+ */
 function saveTransaction(transactionData, editId) {
+  const normalized = normalizeTransaction(transactionData);
+  if (!normalized) return;
+
   if (editId) {
-    const index = transactions.findIndex((item) => item.id === Number(editId));
+    const index = transactions.findIndex((item) => String(item.id) === String(editId));
     if (index !== -1) {
-      transactions[index] = { id: Number(editId), ...transactionData };
+      transactions[index] = { ...normalized, id: transactions[index].id };
     }
   } else {
-    const newTransaction = {
-      id: Date.now(),
-      ...transactionData,
-    };
-    transactions.unshift(newTransaction);
+    transactions.unshift({ ...normalized, id: Date.now() });
   }
 
-  // រក្សាទុកចូល LocalStorage រាល់ពេលមានការផ្លាស់ប្តូរ!
   saveTransactionsToStorage(transactions);
 
   renderDashboard();
   renderTransactionsTable();
+  if (typeof renderBudgets === "function") renderBudgets();
+  if (typeof renderAllCharts === "function") renderAllCharts();
 }
 
-function deleteTransaction(id) {
-  const confirmed = confirm(
-    "Are you sure you want to delete this transaction?",
-  );
+/**
+ * Delete a transaction after SweetAlert2 confirmation.
+ */
+async function deleteTransaction(id) {
+  let confirmed = false;
+
+  if (typeof Swal !== "undefined") {
+    const result = await Swal.fire({
+      title: "Delete Transaction?",
+      text: "This record will be removed from your local storage.",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonText: "Yes, delete it",
+      cancelButtonText: "Cancel",
+      reverseButtons: true,
+      customClass: {
+        popup: "fintrack-swal",
+        confirmButton: "fintrack-swal-confirm",
+        cancelButton: "fintrack-swal-cancel",
+      },
+      buttonsStyling: false,
+    });
+    confirmed = Boolean(result.isConfirmed);
+  } else {
+    confirmed = confirm("Are you sure you want to delete this transaction?");
+  }
+
   if (!confirmed) return;
 
-  transactions = transactions.filter((item) => item.id !== id);
-
-  // រក្សាទុកចូល LocalStorage បន្ទាប់ពីលុប!
+  transactions = transactions.filter((item) => String(item.id) !== String(id));
   saveTransactionsToStorage(transactions);
 
   renderDashboard();
   renderTransactionsTable();
+  if (typeof renderBudgets === "function") renderBudgets();
+  if (typeof renderAllCharts === "function") renderAllCharts();
+
+  if (typeof Swal !== "undefined") {
+    Swal.fire({
+      title: "Deleted",
+      text: "The transaction has been removed.",
+      icon: "success",
+      timer: 1400,
+      showConfirmButton: false,
+      customClass: {
+        popup: "fintrack-swal",
+      },
+    });
+  }
 }

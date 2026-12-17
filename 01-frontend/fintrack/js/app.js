@@ -1,184 +1,182 @@
 /* =========================================================
-   1. PAGE HEADERS DATA
+   MAIN SPA BOOTSTRAPPER (ចំណុចចាប់ផ្តើមភ្ជាប់ Module ទាំងអស់ និង Render ដំបូង)
    ========================================================= */
-const pageHeaders = {
-    dashboard: { title: "Dashboard", subtitle: "Welcome back! Here's your financial overview." },
-    transactions: { title: "Transactions", subtitle: "View, search, and manage all your income and expenses." },
-    budgets: { title: "Budgets", subtitle: "Plan your monthly spending limits by category." },
-    reports: { title: "Reports", subtitle: "Analyze your income vs expenses visually." },
-    settings: { title: "Settings", subtitle: "Manage your FinTrack preferences and data." }
-};
 
-/* =========================================================
-   2. SPA NAVIGATION
-   ========================================================= */
-function switchSection(targetId) {
-    document.querySelectorAll(".page-section").forEach(sec => sec.hidden = true);
-
-    const targetSection = document.getElementById(targetId);
-    if (targetSection) targetSection.hidden = false;
-
-    document.querySelectorAll(".nav-link").forEach(link => {
-        link.classList.toggle("active", link.dataset.target === targetId);
-    });
-
-    if (pageHeaders[targetId]) {
-        document.getElementById("page-title").textContent = pageHeaders[targetId].title;
-        document.getElementById("page-subtitle").textContent = pageHeaders[targetId].subtitle;
-    }
-
-    // គូរក្រាហ្វិកឡើងវិញរាល់ពេលចូល Dashboard ឬ Reports ដើម្បីកុំឱ្យទំហំ Canvas = 0px
-    if (targetId === "dashboard" || targetId === "reports") {
-        if (typeof renderAllCharts === "function") {
-            renderAllCharts();
-        }
-    }
+/**
+ * អាប់ដេតផ្ទាំងបង្ហាញទិន្នន័យទាំងអស់ឡើងវិញ ពេលប្តូររូបិយប័ណ្ណ ឬទិន្នន័យ។
+ * Re-render all visible data components after currency or dataset changes.
+ */
+function refreshAllViews() {
+    renderDashboard();
+    renderTransactionsTable();
+    if (typeof renderBudgets === "function") renderBudgets();
+    if (typeof renderAllCharts === "function") renderAllCharts();
 }
 
-/* =========================================================
-   3. MODAL CONTROLS (បើក/បិទ Modal សម្រាប់ Add និង Edit)
-   ========================================================= */
-const modal = document.getElementById("transaction-modal");
-const form = document.getElementById("transaction-form");
-
-function openAddModal() {
-    form.reset();
-    document.getElementById("transaction-id").value = "";
-    document.getElementById("modal-title").textContent = "Add New Transaction";
-    // កំណត់ថ្ងៃនេះជា default
-    document.getElementById("trans-date").value = new Date().toISOString().split("T")[0];
-    modal.hidden = false;
-}
-
-function openEditModal(id) {
-    const item = transactions.find(t => t.id === id);
-    if (!item) return;
-
-    document.getElementById("transaction-id").value = item.id;
-    document.getElementById("trans-type").value = item.type;
-    document.getElementById("trans-title").value = item.title;
-    document.getElementById("trans-amount").value = item.amount;
-    document.getElementById("trans-category").value = item.category;
-    document.getElementById("trans-date").value = item.date;
-    document.getElementById("trans-note").value = item.note || "";
-
-    document.getElementById("modal-title").textContent = "Edit Transaction";
-    modal.hidden = false;
-}
-
-function closeModal() {
-    modal.hidden = true;
-}
-
-/* =========================================================
-   4. INITIALIZE APP & EVENT LISTENERS
-   ========================================================= */
-document.addEventListener("DOMContentLoaded", () => {
-    // 1. Navigation links
-    document.querySelectorAll("[data-target]").forEach(trigger => {
-        trigger.addEventListener("click", (e) => {
-            e.preventDefault();
-            switchSection(trigger.dataset.target);
-        });
-    });
-
-    // 2. Open / Close Modal buttons
-    document.getElementById("open-transaction-modal").addEventListener("click", openAddModal);
-    document.getElementById("open-transaction-modal-2").addEventListener("click", openAddModal);
-    document.getElementById("close-modal-btn").addEventListener("click", closeModal);
-    document.getElementById("cancel-modal-btn").addEventListener("click", closeModal);
-
-    // 3. Submit Add/Edit Form
-    form.addEventListener("submit", (e) => {
-        e.preventDefault();
-
-        const editId = document.getElementById("transaction-id").value;
-        const transactionData = {
-            type: document.getElementById("trans-type").value,
-            title: document.getElementById("trans-title").value.trim(),
-            amount: parseFloat(document.getElementById("trans-amount").value),
-            category: document.getElementById("trans-category").value,
-            date: document.getElementById("trans-date").value,
-            note: document.getElementById("trans-note").value.trim()
-        };
-
-        saveTransaction(transactionData, editId);
-        closeModal();
-    });
-
-    // 4. Search & Filter Listeners
+/**
+ * Bind search, filter, and reset filter controls.
+ */
+function initFilters() {
     document.getElementById("search-input").addEventListener("input", renderTransactionsTable);
     document.getElementById("filter-type").addEventListener("change", renderTransactionsTable);
     document.getElementById("filter-category").addEventListener("change", renderTransactionsTable);
 
-    // 5. Render Initial UI
-    renderDashboard();
-    renderTransactionsTable();
+    const resetFiltersBtn = document.getElementById("reset-filters-btn");
+    if (resetFiltersBtn) {
+        resetFiltersBtn.addEventListener("click", () => {
+            document.getElementById("search-input").value = "";
+            document.getElementById("filter-type").value = "all";
+            document.getElementById("filter-category").value = "all";
+            renderTransactionsTable();
+        });
+    }
+}
 
-    // 6. Live Currency Exchange API & Selector
-fetchLiveExchangeRates().then(() => {
-    renderDashboard();
-    renderTransactionsTable();
-    renderBudgets();
-});
-
-document.getElementById("currency-selector").addEventListener("change", (e) => {
-    currentCurrency = e.target.value;
-    renderDashboard();
-    renderTransactionsTable();
-    renderBudgets();
-});
-
-// 7. Budget Form Listener
-document.getElementById("budget-form").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const category = document.getElementById("budget-category").value;
-    const limit = document.getElementById("budget-limit").value;
-    setCategoryBudget(category, limit);
-    e.target.reset();
-});
-
-renderBudgets();
-
-
-renderDashboard();
-    renderTransactionsTable();
-    renderBudgets();
-    if (typeof renderAllCharts === "function") {
-        renderAllCharts();
+/**
+ * Bind header date, budget alert button, currency selector, and chart period.
+ */
+function initHeaderActions() {
+    const currentDateEl = document.getElementById("current-date");
+    if (currentDateEl) {
+        currentDateEl.textContent = new Date().toLocaleDateString("en-US", {
+            month: "long",
+            year: "numeric"
+        });
     }
 
+    const notificationBtn = document.getElementById("notification-btn");
+    if (notificationBtn) {
+        notificationBtn.addEventListener("click", () => {
+            const alerts = Object.keys(categoryBudgets).reduce((list, cat) => {
+                const limit = Number(categoryBudgets[cat]) || 0;
+                const spent = transactions
+                    .filter((t) => t.type === "expense" && t.category === cat)
+                    .reduce((sum, t) => sum + (Number(t.amount) || 0), 0);
 
+                const percent = limit > 0 ? (spent / limit) * 100 : 0;
+                if (percent > 100) {
+                    list.push(`${escapeHtml(cat)}: Over budget by ${escapeHtml(formatMoney(spent - limit))}`);
+                } else if (percent >= 80) {
+                    list.push(`${escapeHtml(cat)}: ${percent.toFixed(0)}% used`);
+                }
+                return list;
+            }, []);
 
-    // 8. Dark Mode Toggle (រក្សាទុកជម្រើសក្នុង LocalStorage)
-    const themeToggleBtn = document.getElementById("theme-toggle-btn");
-    const savedTheme = localStorage.getItem("fintrack_theme");
-
-    if (savedTheme === "dark") {
-        document.body.classList.add("dark-mode");
-        themeToggleBtn.textContent = "☀️ Enable Light Mode";
+            if (typeof Swal !== "undefined") {
+                Swal.fire({
+                    title: alerts.length ? "Budget Alerts" : "Budget Status",
+                    html: alerts.length
+                        ? `<ul style="text-align:left;padding-left:18px;margin:0;">${alerts.map((a) => `<li>${a}</li>`).join("")}</ul>`
+                        : "All category budgets are on track.",
+                    icon: alerts.length ? "warning" : "success",
+                    confirmButtonText: "Got it",
+                    customClass: {
+                        popup: "fintrack-swal",
+                        confirmButton: "fintrack-swal-confirm confirm-green"
+                    },
+                    buttonsStyling: false
+                });
+            } else {
+                alert(
+                    alerts.length
+                        ? `Budget Alerts:\n${alerts.map((a) => `- ${a}`).join("\n")}`
+                        : "All category budgets are on track."
+                );
+            }
+        });
     }
 
-    themeToggleBtn.addEventListener("click", () => {
-        document.body.classList.toggle("dark-mode");
-        const isDark = document.body.classList.contains("dark-mode");
-        localStorage.setItem("fintrack_theme", isDark ? "dark" : "light");
-        themeToggleBtn.textContent = isDark ? "☀️ Enable Light Mode" : "🌙 Enable Dark Mode";
+    document.getElementById("currency-selector").addEventListener("change", (e) => {
+        currentCurrency = e.target.value;
+        refreshAllViews();
     });
 
-    // 9. Reset Sample Data Button
-    document.getElementById("reset-data-btn").addEventListener("click", () => {
-        const confirmed = confirm("Reset all transactions and budgets back to sample demo data?");
+    const chartPeriodSelect = document.getElementById("chart-period");
+    if (chartPeriodSelect) {
+        chartPeriodSelect.addEventListener("change", () => {
+            if (typeof renderDashboardChart === "function") {
+                renderDashboardChart();
+            }
+        });
+    }
+}
+
+/**
+ * Bind budget limit form and demo data reset button.
+ */
+function initBudgetAndResetActions() {
+    document.getElementById("budget-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const category = document.getElementById("budget-category").value;
+        const limit = document.getElementById("budget-limit").value;
+        setCategoryBudget(category, limit);
+        e.target.reset();
+    });
+
+    document.getElementById("reset-data-btn").addEventListener("click", async () => {
+        let confirmed = false;
+
+        if (typeof Swal !== "undefined") {
+            const result = await Swal.fire({
+                title: "Reset Demo Data?",
+                text: "All current transactions and budgets will be replaced with default demo data.",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonText: "Reset Data",
+                cancelButtonText: "Cancel",
+                reverseButtons: true,
+                customClass: {
+                    popup: "fintrack-swal",
+                    confirmButton: "fintrack-swal-confirm",
+                    cancelButton: "fintrack-swal-cancel"
+                },
+                buttonsStyling: false
+            });
+            confirmed = Boolean(result.isConfirmed);
+        } else {
+            confirmed = confirm("Reset all transactions and budgets back to sample demo data?");
+        }
+
         if (!confirmed) return;
 
         transactions = resetStorageToDefault();
         categoryBudgets = { ...DEFAULT_BUDGETS };
         saveBudgetsToStorage();
+        refreshAllViews();
 
-        renderDashboard();
-        renderTransactionsTable();
-        renderBudgets();
-        renderAllCharts();
-        alert("Demo data restored!");
+        if (typeof Swal !== "undefined") {
+            Swal.fire({
+                title: "Demo Data Restored",
+                text: "Transactions and budgets have been reset to sample values.",
+                icon: "success",
+                timer: 1500,
+                showConfirmButton: false,
+                customClass: {
+                    popup: "fintrack-swal"
+                }
+            });
+        } else {
+            alert("Demo data restored.");
+        }
+    });
+}
+
+document.addEventListener("DOMContentLoaded", async () => {
+    if (typeof loadHtmlPartials === "function") {
+        await loadHtmlPartials();
+    }
+
+    initNavigation();
+    initModal();
+    initExport();
+    initFilters();
+    initHeaderActions();
+    initBudgetAndResetActions();
+    initThemeToggle();
+
+    // បង្ហាញទិន្នន័យដំបូង រួចអាប់ដេតម្តងទៀតពេលទាញអត្រាប្តូរប្រាក់ពី API រួចរាល់
+    refreshAllViews();
+    fetchLiveExchangeRates().then(() => {
+        refreshAllViews();
     });
 });
